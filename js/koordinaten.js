@@ -131,6 +131,8 @@ function termEingabe() {
 
 /* ---------- Koordinatensystem ---------- */
 const EINHEIT = 40;
+// Zahl mit Komma und echtem Minus, höchstens drei Nachkommastellen, z. B. "−1,5"
+const zahlKurz = (v) => String(+v.toFixed(3)).replace(".", ",").replace("-", "−");
 
 /* Koordinatensystem von −max bis max. Liefert Funktionen zum Zeichnen. */
 function koordinatensystem(max = 6, beschreibung = "Koordinatensystem") {
@@ -194,8 +196,8 @@ function koordinatensystem(max = 6, beschreibung = "Koordinatensystem") {
       svg("path", { d: `M${X(x)} ${Y(y)} H${X(x + dx)} V${Y(y + dy)}` }));
     if (beschriftet) {
       g.append(
-        svg("text", { x: X(x + dx / 2), y: Y(y) + (dy >= 0 ? 18 : -8) }, String(dx)),
-        svg("text", { x: X(x + dx) + 8, y: Y(y + dy / 2) + 6, class: "seite" }, String(dy).replace("-", "−")));
+        svg("text", { x: X(x + dx / 2), y: Y(y) + (dy >= 0 ? 18 : -8) }, zahlKurz(dx)),
+        svg("text", { x: X(x + dx) + 8, y: Y(y + dy / 2) + 6, class: "seite" }, zahlKurz(dy)));
     }
     return dazu(g);
   }
@@ -729,12 +731,112 @@ function benannterPunkt(k, x, y, name, oben = true, klasse = "") {
   k.ebene.append(svg("text", { class: "punkt-name", x: k.X(x), y: k.Y(y) + (oben ? -14 : 27) }, name));
 }
 
+// Ableitung eines Polynoms: Koeffizient von xⁿ wird n · aₙ bei xⁿ⁻¹
+const polyAbl = (p) => polyKurz(p.slice(1).map((c, i) => ratMal(c, rat(i + 1))));
+
+/* Setzt Namen neben Punkte, und zwar in die Richtung, in der die Hindernisse am weitesten weg sind.
+   punkte: [[x, y, Name]], hindernisse: [[x, y]] (z. B. Punkte auf Kurven). Zahlen an den Achsen werden immer gemieden. */
+function namenFrei(k, punkte, hindernisse) {
+  const alle = hindernisse.filter(([u, v]) => Number.isFinite(u) && Number.isFinite(v));
+  for (let i = -k.max; i <= k.max; i++) alle.push([-0.3, i], [i, -0.4]);
+  punkte.forEach(([x, y, name]) => {
+    if (!name) return;
+    let best = null;
+    for (let w = 0; w < 8; w++) {
+      const px = x + 0.5 * Math.cos((w * Math.PI) / 4), py = y + 0.5 * Math.sin((w * Math.PI) / 4);
+      if (Math.abs(px) > k.max || Math.abs(py) > k.max) continue;
+      const abstand = Math.min(...alle.map(([u, v]) => Math.hypot(u - px, v - py)));
+      if (!best || abstand > best.abstand + 1e-6) best = { px, py, abstand };
+    }
+    if (best) {
+      k.ebene.append(svg("text", { class: "punkt-name", x: k.X(best.px), y: k.Y(best.py) + 6 }, name));
+      alle.push([best.px, best.py]);
+    }
+  });
+}
+// Punkte auf einer Kurve bzw. Geraden als Hindernisse
+const kurvenPunkte = (k, f) => { const l = []; for (let x = -k.max; x <= k.max; x += 0.05) l.push([x, f(x)]); return l; };
+// Steigungsdreieck ab (a, ya) mit Steigung m, als Hindernisse die Seiten und Zahlen
+function dreieckPunkte(a, ya, dx, dy) {
+  const l = [];
+  for (let t = 0; t <= 1; t += 0.02) l.push([a + t * dx, ya], [a + dx, ya + t * dy]);
+  l.push([a + dx / 2, ya + (dy > 0 ? -0.4 : 0.2)], [a + dx + 0.35, ya + dy / 2]);
+  return l;
+}
+
+/* Sekante durch P(a | f(a)) und Q(b | f(b)) mit Steigungsdreieck.
+   linie: false zeichnet nur die beiden Punkte. */
+function sekante(k, f, a, b, { namen = ["P", "Q"], dreieck = true, linie = true } = {}) {
+  const ya = f(a), yb = f(b), m = (yb - ya) / (b - a);
+  const mitDreieck = linie && dreieck && Math.abs(yb - ya) > 1e-9;
+  if (linie) k.gerade(m, ya - m * a, "g2");
+  if (mitDreieck) k.dreieck(a, ya, b - a, yb - ya);
+  const hindernisse = kurvenPunkte(k, f);
+  if (linie) hindernisse.push(...kurvenPunkte(k, (x) => ya + m * (x - a)));
+  if (mitDreieck) hindernisse.push(...dreieckPunkte(a, ya, b - a, yb - ya));
+  k.punkt(a, ya); k.punkt(b, yb);
+  namenFrei(k, [[a, ya, namen[0]], [b, yb, namen[1]]], hindernisse);
+}
+
+/* Tangente an den Graphen von f im Punkt P(a | f(a)) mit der Steigung m.
+   Das Steigungsdreieck ist so breit (1 bis 4), dass seine Höhe eine ganze Zahl wird, wenn das geht. */
+function tangente(k, f, a, m, { name = "P", dreieck = true, klasse = "g3", breite = 0 } = {}) {
+  const ya = f(a);
+  k.gerade(m, ya - m * a, klasse);
+  const dx = breite || [1, 2, 3, 4].find((q) => Math.abs(m * q - Math.round(m * q)) < 1e-9) || 1;
+  const mitDreieck = dreieck && Math.abs(m) > 1e-9;
+  if (mitDreieck) k.dreieck(a, ya, dx, m * dx);
+  const hindernisse = [...kurvenPunkte(k, f), ...kurvenPunkte(k, (x) => ya + m * (x - a))];
+  if (mitDreieck) hindernisse.push(...dreieckPunkte(a, ya, dx, m * dx));
+  k.punkt(a, ya);
+  namenFrei(k, [[a, ya, name]], hindernisse);
+}
+
+/* Punkte zum Ziehen in Erklärungen. Die Griffe liegen über der Zeichnung und bleiben bestehen,
+   damit das Ziehen beim Neuzeichnen nicht abbricht. ziehen(i, x) erhält die x-Stelle unter dem Finger.
+   setzen(i, x, y) legt Griff i auf den Punkt (x | y). */
+function griffe(k, anzahl, ziehen) {
+  const liste = Array.from({ length: anzahl }, (_, i) => {
+    const c = svg("circle", { class: "griff", r: 24 });
+    let id = null;
+    c.addEventListener("touchstart", (ev) => ev.preventDefault(), { passive: false });
+    c.addEventListener("pointerdown", (ev) => {
+      if (ev.button !== 0) return;
+      id = ev.pointerId;
+      try { c.setPointerCapture(id); } catch (e) { /* geht auch ohne */ }
+    });
+    c.addEventListener("pointermove", (ev) => {
+      if (id !== ev.pointerId) return;
+      const r = k.bild.getBoundingClientRect();
+      ziehen(i, ((ev.clientX - r.left) * 2 * (k.max + 0.6)) / r.width - k.max - 0.6);
+    });
+    const ende = (ev) => { if (id === ev.pointerId) id = null; };
+    c.addEventListener("pointerup", ende);
+    c.addEventListener("pointercancel", ende);
+    k.bild.append(c);
+    return c;
+  });
+  return {
+    setzen(i, x, y) {
+      const sichtbar = Math.abs(x) <= k.max + 0.4 && Math.abs(y) <= k.max + 0.4;
+      liste[i].style.display = sichtbar ? "" : "none";
+      liste[i].setAttribute("cx", k.X(x));
+      liste[i].setAttribute("cy", k.Y(y));
+    }
+  };
+}
+// Schieberegler mit Name, z. B. regler("Stelle a", -2, 2, 0.5, 1)
+const regler = (name, min, max, schritt, wert) => el("input", { type: "range", min, max, step: schritt, value: wert, "aria-label": name });
+
 /* Ganzrationale Funktionen in Erklärungen:
    <div class="ganzrational" data-f="x^3-3x;x^2" data-namen="f(x) = x³ − 3x,g" data-punkte="-1,2,H;1,-2,T,u"
         data-intervall="-2,3" data-max="5"></div>
    Punkte: "x,y,Name" und ",u" für einen Namen unter dem Punkt.
    data-intervall: die erste Funktion nur auf [a; b] durchgezogen, sonst grau gestrichelt.
-   data-grau: die erste Funktion grau gestrichelt (z. B. f vor einer Transformation). */
+   data-grau: die erste Funktion grau gestrichelt (z. B. f vor einer Transformation).
+   data-sekante="a,b": Sekante der ersten Funktion durch P und Q mit Steigungsdreieck.
+   data-naehern="a;b1,b2,b3": grau gestrichelte Sekanten durch P(a | f(a)) und weitere Punkte des Graphen.
+   data-tangente="a": Tangente an die erste Funktion in P(a | f(a)) mit Steigungsdreieck. */
 document.querySelectorAll(".ganzrational[data-f]").forEach((ort) => {
   const k = koordinatensystem(Number(ort.dataset.max || 5), ort.dataset.beschreibung || "Graph einer ganzrationalen Funktion");
   const terme = ort.dataset.f.split(";").map(polyLesen);
@@ -749,6 +851,23 @@ document.querySelectorAll(".ganzrational[data-f]").forEach((ort) => {
       [a, b].forEach((x) => k.punkt(x, polyWert(p, x), "rand"));
     } else k.kurve((x) => polyWert(p, x), `g${i + 1}`);
   });
+  if (ort.dataset.sekante) {
+    const [a, b] = ort.dataset.sekante.split(",").map(Number);
+    sekante(k, (x) => polyWert(terme[0], x), a, b);
+  }
+  if (ort.dataset.naehern) {
+    const f = (x) => polyWert(terme[0], x);
+    const [a, liste] = ort.dataset.naehern.split(";");
+    liste.split(",").map(Number).forEach((b) => {
+      const m = (f(b) - f(+a)) / (b - a);
+      k.gerade(m, f(+a) - m * a, "normal");
+      k.punkt(b, f(b), "klein");
+    });
+  }
+  if (ort.dataset.tangente) {
+    const a = Number(ort.dataset.tangente);
+    tangente(k, (x) => polyWert(terme[0], x), a, polyWert(polyAbl(terme[0]), a), { dreieck: !ort.dataset.naehern });
+  }
   if (ort.dataset.punkte) ort.dataset.punkte.split(";").forEach((t) => {
     const [x, y, name, u] = t.split(",");
     benannterPunkt(k, Number(x), Number(y), name || "", u !== "u");

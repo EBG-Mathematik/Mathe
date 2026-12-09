@@ -94,6 +94,7 @@ fieldset:disabled .antippbar { cursor: default; }
 .bruch > span { padding-inline: .25em; }
 .bruch > span:first-child { border-bottom: 2px solid currentColor; }
 .bruch.riesig { font-size: 2.4rem; }
+.formel { text-align: center; font-size: 1.15rem; }
 .bruch-teile { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-bottom: 1rem; }
 .bruch-teile ul { margin: 0; padding-left: 1.2rem; flex: 1 1 15rem; }
 
@@ -351,6 +352,35 @@ footer a { display: flex; align-items: center; min-height: 44px; color: var(--le
 .koordinaten .punkt-name { font-size: 18px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
 .koordinaten .punkt.rand { fill: #fff; stroke: var(--akzent); stroke-width: 3; }
 .koordinaten .punkt.gegeben { fill: var(--achtung); }
+.koordinaten .punkt.klein { fill: #8a96a3; }
 .art.terme { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 1rem; }
 .art.terme .term { white-space: normal; }
+.art.terme.saetze button { font-size: 1.05rem; text-align: left; padding: .6rem 1rem; }
 .art.terme button { min-height: 3.5rem; font-size: 1.2rem; color: var(--schrift); }
+/* Ausprobieren in Erklärungen */
+.labor-ergebnis { text-align: center; }
+.labor-ergebnis .bruch { margin-block: .2rem; }
+.mit-graph.oben { align-items: start; }
+.zeit-tabelle td, .zeit-tabelle th { min-width: 0; padding-inline: .3rem; }
+.wertetabelle button.zeit {
+  min-height: 44px; padding: .25rem .4rem; font: inherit; color: var(--akzent); cursor: pointer; touch-action: manipulation;
+  background: #fff; border: 1px solid var(--linie); border-radius: 8px; white-space: nowrap;
+}
+.wertetabelle button.zeit[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: #fff; font-weight: 600; }
+.schalter { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 44px; margin-bottom: .5rem; cursor: pointer; }
+.schalter input { width: 1.4rem; height: 1.4rem; accent-color: var(--gut); }
+.labor-tabelle { margin-inline: auto; }
+.labor-tabelle td { font-variant-numeric: tabular-nums; }
+.labor-tabelle tr.aktuell td { background: var(--achtung-hell); font-weight: 600; }
+/* h-Methode */
+.art.umbruch { flex-wrap: wrap; margin-bottom: 1rem; }
+.rechenweg li { margin-bottom: .75rem; }
+.rechenweg .formel { margin: .5rem 0; }
+.schritte .schritt { border-left: 4px solid var(--akzent); padding-left: .9rem; margin-bottom: 1rem; }
+.schritte .schritt p { margin: .3rem 0; }
+.schritte .schritt-titel { font-weight: 700; }
+.schritte .schritt-hilfe { color: var(--leise); }
+.rechenzeilen { font-size: 1.15rem; padding-left: 4.5rem; margin: .5rem 0 1rem; }
+.rechenzeilen li { margin-bottom: .6rem; }
+.rechenzeilen li::marker { content: "Zeile " counter(list-item) ":  "; color: var(--leise); font-size: 1rem; }
+.rechenzeilen + .art { flex-wrap: wrap; margin-bottom: 1rem; }

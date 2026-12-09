@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Momentane Änderungsrate – Klasse 11</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-11/ableitungen/momentane-aenderungsrate">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Momentane Änderungsrate</h1>
+    <p class="einleitung">Hier lernst du, wie schnell sich eine Größe in einem bestimmten Moment ändert, und was das mit der Tangente an einen Graphen zu tun hat.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Durchschnittlich oder in einem Moment?</h2>
+      <div class="karte">
+        <p>Eine Autofahrt über 120 km dauert 2 Stunden. Die <strong>durchschnittliche</strong> Geschwindigkeit ist 120 km : 2 h = 60 km pro Stunde.</p>
+        <p>Der Tacho zeigt aber in jedem Moment eine eigene Geschwindigkeit: mal 100 km pro Stunde auf der Landstraße, mal 0 an der Ampel. Das ist die <strong>momentane</strong> Geschwindigkeit.</p>
+        <p>Genauso unterscheidet man bei Funktionen die durchschnittliche Änderungsrate auf einem Intervall und die <strong>momentane Änderungsrate</strong> an einer Stelle.</p>
+      </div>
+
+      <h2>Von der Sekante zur Tangente</h2>
+      <div class="karte mit-graph oben">
+        <div>
+          <p>Wie schnell ändert sich <span class="term">f(x) = x<sup>2</sup></span> genau an der Stelle 1? Die Idee: Berechne die durchschnittliche Änderungsrate auf immer kleineren Intervallen [1; 1 + h].</p>
+          <p>Probiere es aus: Schiebe den Regler h zur Mitte, dann wandert Q immer näher an <span class="nowrap">P(1 | 1)</span>. Du kannst Q auch auf dem Graphen ziehen. Beobachte die Sekante und die Werte in der Tabelle.</p>
+          <p>Die Sekanten nähern sich dabei einer Geraden, die den Graphen in P berührt. Sie heißt <strong>Tangente</strong>. Mit „Tangente zeigen“ erscheint sie grün.</p>
+          <p>Versuche es auch von links, also mit negativem h, und an anderen Stellen x<sub>0</sub>.</p>
+        </div>
+        <div id="labor-naehern"></div>
+      </div>
+      <div class="karte">
+        <p>Der Differenzenquotient auf [1; 1 + h] ist <span class="bruch"><span>f(1 + h) − f(1)</span><span>h</span></span>. Für immer kleinere h:</p>
+        <div class="tabelle"><table class="wertetabelle">
+          <tr><th scope="row">h</th><td>1</td><td>0,1</td><td>0,01</td><td>0,001</td></tr>
+          <tr><th scope="row">Differenzenquotient</th><td>3</td><td>2,1</td><td>2,01</td><td>2,001</td></tr>
+        </table></div>
+        <p>Auch von links, also mit negativem h, ergibt sich dasselbe Bild:</p>
+        <div class="tabelle"><table class="wertetabelle">
+          <tr><th scope="row">h</th><td>−1</td><td>−0,1</td><td>−0,01</td><td>−0,001</td></tr>
+          <tr><th scope="row">Differenzenquotient</th><td>1</td><td>1,9</td><td>1,99</td><td>1,999</td></tr>
+        </table></div>
+        <p>Die Werte nähern sich von beiden Seiten immer mehr der Zahl <strong>2</strong>.</p>
+      </div>
+
+      <h2>Der Grenzwert</h2>
+      <div class="karte">
+        <p>Schau genau hin: Der Differenzenquotient ist in den Tabellen immer genau <strong class="nowrap">2 + h</strong>. Für h = 0,1 ist er 2,1, für h = −0,01 ist er 1,99. Warum das so ist, kannst du mit der <a href="../h-methode/index.html">h-Methode</a> nachrechnen.</p>
+        <ul>
+          <li>Je kleiner h ist, desto näher liegt der Differenzenquotient bei 2.</li>
+          <li>Er kommt 2 <strong>beliebig nahe</strong>: Soll der Abstand zu 2 kleiner als 0,000001 sein, wählst du h noch kleiner, z. B. h = 0,0000001.</li>
+          <li>Genau 2 wird er für kein h, das man einsetzen darf. h = 0 geht nicht, denn durch 0 darf man nicht teilen.</li>
+        </ul>
+        <p>Die Zahl 2 heißt deshalb der <strong>Grenzwert des Differenzenquotienten</strong> für h gegen 0. Man schreibt</p>
+        <p class="formel">lim<sub>h → 0</sub> <span class="bruch"><span>f(1 + h) − f(1)</span><span>h</span></span> = 2</p>
+        <p>und liest: „Der Grenzwert von f(1 + h) − f(1) durch h für h gegen 0 ist 2.“ „lim“ ist die Abkürzung von Limes, dem lateinischen Wort für Grenze.</p>
+        <p>Wichtig:</p>
+        <ul>
+          <li>Der Grenzwert ist <strong>kein Wert aus der Tabelle</strong>. 2,001 ist nur eine Näherung. Der Grenzwert ist die Zahl, auf die die Werte zulaufen.</li>
+          <li>Von rechts (h &gt; 0) und von links (h &lt; 0) müssen die Werte auf <strong>dieselbe Zahl</strong> zulaufen.</li>
+        </ul>
+      </div>
+
+      <h2>Momentane Änderungsrate und Ableitung</h2>
+      <div class="karte">
+        <p>Statt an der Stelle 1 kann man an jeder Stelle x<sub>0</sub> so vorgehen. Der Differenzenquotient auf dem Intervall [x<sub>0</sub>; x<sub>0</sub> + h] ist <span class="bruch"><span>f(x<sub>0</sub> + h) − f(x<sub>0</sub>)</span><span>h</span></span>.</p>
+        <p>Sein Grenzwert für h → 0 heißt <strong>momentane Änderungsrate</strong> oder lokale Änderungsrate von f an der Stelle x<sub>0</sub>. Man nennt ihn auch die <strong>Ableitung von f an der Stelle x<sub>0</sub></strong> und schreibt <strong class="nowrap">f′(x<sub>0</sub>)</strong>, gelesen „f Strich von x null“.</p>
+        <p class="formel">f′(x<sub>0</sub>) = lim<sub>h → 0</sub> <span class="bruch"><span>f(x<sub>0</sub> + h) − f(x<sub>0</sub>)</span><span>h</span></span></p>
+        <p>Im Beispiel oben ist x<sub>0</sub> = 1 und f′(1) = 2.</p>
+      </div>
+
+      <h2>Die Steigung der Tangente</h2>
+      <div class="karte mit-graph oben">
+        <div>
+          <p>Die Sekanten nähern sich der Tangente. Deshalb gilt: Die momentane Änderungsrate f′(x<sub>0</sub>) ist die <strong>Steigung der Tangente</strong> an den Graphen im Punkt <span class="nowrap">P(x<sub>0</sub> | f(x<sub>0</sub>))</span>.</p>
+          <p>Am Graphen von <span class="term">f(x) = 0,5x<sup>2</sup> − 1</span> liest du mit dem Steigungsdreieck ab: Die Tangente in <span class="nowrap">P(−2 | 1)</span> geht 1 nach rechts und 2 nach unten. Also ist <span class="nowrap">f′(−2) = −2</span>.</p>
+          <p>Am Tiefpunkt <span class="nowrap">T(0 | −1)</span> ist die Tangente waagerecht, also f′(0) = 0. Das gilt an jedem Hoch- und Tiefpunkt.</p>
+          <p>Probiere es aus: Ziehe P über den Graphen. Wo ist die Steigung positiv, wo negativ? Welcher Zusammenhang besteht zwischen x<sub>0</sub> und f′(x<sub>0</sub>)?</p>
+        </div>
+        <div id="labor-tangente"></div>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li>Die <strong>momentane Änderungsrate</strong> an der Stelle x<sub>0</sub> ist der Grenzwert des Differenzenquotienten für h → 0: <span class="nowrap">f′(x<sub>0</sub>) = lim<sub>h → 0</sub> <span class="bruch"><span>f(x<sub>0</sub> + h) − f(x<sub>0</sub>)</span><span>h</span></span></span></li>
+          <li>Der Grenzwert ist die Zahl, der die Differenzenquotienten beliebig nahe kommen, wenn h immer kleiner wird.</li>
+          <li>f′(x<sub>0</sub>) heißt auch <strong>Ableitung</strong> von f an der Stelle x<sub>0</sub>.</li>
+          <li>f′(x<sub>0</sub>) ist die <strong>Steigung der Tangente</strong> im Punkt <span class="nowrap">P(x<sub>0</sub> | f(x<sub>0</sub>))</span>.</li>
+          <li>f′(x<sub>0</sub>) &gt; 0: Der Graph steigt bei x<sub>0</sub>. f′(x<sub>0</sub>) &lt; 0: Er fällt. An Hoch- und Tiefpunkten ist f′(x<sub>0</sub>) = 0.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Annähern mit einer Tabelle</h3>
+          <p>f(x) = x<sup>3</sup> an der Stelle 1, f(1) = 1</p>
+          <p>h = 0,1: <span class="bruch"><span>1,331 − 1</span><span>0,1</span></span> = 3,31<br>h = 0,01: <span class="bruch"><span>1,030301 − 1</span><span>0,01</span></span> = 3,0301<br>h = 0,001: 3,003001</p>
+          <p>Die Werte nähern sich 3, also ist f′(1) = 3.</p>
+        </div>
+        <div class="karte">
+          <h3>Geschwindigkeit</h3>
+          <p>Ein Stein fällt in t Sekunden s(t) = 5t<sup>2</sup> Meter tief.</p>
+          <p>Auf [0; 2]: <span class="bruch"><span>20 − 0</span><span>2 − 0</span></span> = 10 m pro Sekunde im Mittel.</p>
+          <p>Genau bei t = 2: h = 0,1 ergibt 20,5 und h = 0,01 ergibt 20,05. Also ist s′(2) = 20: Nach 2 Sekunden fällt der Stein mit 20 m pro Sekunde.</p>
+        </div>
+        <div class="karte">
+          <h3>Richtig deuten</h3>
+          <p>h(t) ist die Höhe einer Sonnenblume in cm nach t Wochen.</p>
+          <p>h(3) = 40: Nach 3 Wochen ist sie 40 cm hoch.</p>
+          <p>h′(3) = 5: Nach 3 Wochen wächst sie gerade mit 5 cm pro Woche.</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>f′(x<sub>0</sub>) und f(x<sub>0</sub>) verwechseln</h3>
+          <p>f(x<sub>0</sub>) ist der Funktionswert, also die Höhe des Punktes. f′(x<sub>0</sub>) ist die Steigung in diesem Punkt. Ein Punkt kann hoch liegen und trotzdem fallen.</p>
+        </div>
+        <div class="karte">
+          <h3>Einen Tabellenwert abschreiben</h3>
+          <p>2,001 ist nur eine Näherung. Die momentane Änderungsrate ist die Zahl, der sich die Werte nähern, hier 2.</p>
+        </div>
+        <div class="karte">
+          <h3>Steigungsdreieck am Graphen</h3>
+          <p>Das Steigungsdreieck gehört an die <strong>Tangente</strong>, nicht an die Kurve. Nur die Tangente ist eine Gerade.</p>
+        </div>
+        <div class="karte">
+          <h3>„Eine Tangente schneidet nie“</h3>
+          <p>Weiter weg von P darf die Tangente den Graphen schneiden. Bei x<sup>3</sup> − 3x geht sie in <span class="nowrap">P(0 | 0)</span> sogar hindurch. Entscheidend ist: Sie hat in P dieselbe Steigung wie der Graph.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Ergebnisse, die keine ganzen Zahlen sind, kannst du als Bruch (z. B. 3/2) oder mit Komma (z. B. 1,5) eingeben.</p>
+      <div class="karte">
+        <h3>Übung 1: Steigung der Tangente ablesen</h3>
+        <div id="tangente"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Annähern mit Differenzenquotienten</h3>
+        <div id="naehern"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Im Sachzusammenhang deuten</h3>
+        <div id="deuten"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Steigt oder fällt der Graph?</h3>
+        <div id="vergleich"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

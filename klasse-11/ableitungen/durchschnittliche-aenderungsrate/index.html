@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Durchschnittliche Änderungsrate – Klasse 11</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-11/ableitungen/durchschnittliche-aenderungsrate">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Durchschnittliche Änderungsrate</h1>
+    <p class="einleitung">Hier lernst du zu beschreiben, wie schnell sich eine Größe im Mittel ändert, und was das mit der Steigung einer Geraden zu tun hat.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Wie schnell ändert sich etwas?</h2>
+      <div class="karte">
+        <p>An einem Frühlingstag wird die Temperatur gemessen:</p>
+        <div id="labor-temperatur"></div>
+        <ul>
+          <li>Von 8 bis 10 Uhr steigt die Temperatur um 4 °C in 2 Stunden. Das sind im Mittel 4 °C : 2 h = <strong>2 °C pro Stunde</strong>.</li>
+          <li>Von 10 bis 14 Uhr steigt sie um 6 °C in 4 Stunden. Das sind im Mittel 6 °C : 4 h = <strong>1,5 °C pro Stunde</strong>.</li>
+        </ul>
+        <p>Im zweiten Zeitraum steigt die Temperatur also <strong>stärker</strong>, aber <strong>langsamer</strong>. Wie schnell sich etwas ändert, sagt erst die Änderung pro Zeiteinheit. Sie heißt <strong>durchschnittliche Änderungsrate</strong> oder mittlere Änderungsrate. „Durchschnittlich“, weil die Temperatur zwischendurch auch mal schneller oder langsamer gestiegen sein kann.</p>
+        <p>Probiere es aus: Wann ist die Änderungsrate am größten? Wann ist sie negativ, wann null?</p>
+      </div>
+
+      <h2>Der Differenzenquotient</h2>
+      <div class="karte">
+        <p>Für eine Funktion f und ein Intervall [a; b] ist die <strong>durchschnittliche Änderungsrate</strong></p>
+        <p class="formel"><span class="bruch"><span>f(b) − f(a)</span><span>b − a</span></span></p>
+        <ul>
+          <li>Oben steht, um wie viel sich die Funktionswerte ändern: <strong>Δy = f(b) − f(a)</strong>.</li>
+          <li>Unten steht, um wie viel sich x ändert: <strong>Δx = b − a</strong>.</li>
+        </ul>
+        <p>Weil oben und unten eine Differenz steht, heißt dieser Bruch <strong>Differenzenquotient</strong>. Das Zeichen Δ (Delta) ist ein griechisches D und steht für „Differenz“.</p>
+        <p>Beispiel: <span class="term">f(x) = x<sup>2</sup> − 2x − 2</span> auf [1; 3]. Es ist f(1) = 1 − 2 − 2 = −3 und f(3) = 9 − 6 − 2 = 1, also</p>
+        <p class="formel"><span class="bruch"><span>f(3) − f(1)</span><span>3 − 1</span></span> = <span class="bruch"><span>1 − (−3)</span><span>2</span></span> = <span class="bruch"><span>4</span><span>2</span></span> = 2</p>
+      </div>
+
+      <h2>Die Steigung der Sekante</h2>
+      <div class="karte mit-graph oben">
+        <div>
+          <p>Zeichne die Punkte <span class="nowrap">P(1 | −3)</span> und <span class="nowrap">Q(3 | 1)</span> auf dem Graphen von <span class="term">f(x) = x<sup>2</sup> − 2x − 2</span> ein. Die Gerade durch P und Q heißt <strong>Sekante</strong>.</p>
+          <p>Ihre Steigung bestimmst du wie bei linearen Funktionen mit einem Steigungsdreieck: m = Δy : Δx = 4 : 2 = 2.</p>
+          <p>Das ist genau der Differenzenquotient. Die durchschnittliche Änderungsrate ist also die <strong>Steigung der Sekante</strong> durch <span class="nowrap">P(a | f(a))</span> und <span class="nowrap">Q(b | f(b))</span>.</p>
+          <p>Probiere es aus: Ziehe P und Q auf dem Graphen oder verwende die Regler. Unter dem Bild steht jeweils die Rechnung. Wo liegen P und Q, wenn die Sekante möglichst steil ist?</p>
+        </div>
+        <div id="labor-sekante"></div>
+      </div>
+
+      <h2>Positiv, negativ oder null</h2>
+      <div class="karte mit-graph oben">
+        <div>
+          <p>Am Graphen von <span class="term">f(x) = x<sup>3</sup> − 3x</span>:</p>
+          <ul>
+            <li>Auf [0; 2]: f(0) = 0 und f(2) = 2, Änderungsrate 2 : 2 = 1. <strong>Positiv</strong>: Der Graph liegt am Ende höher, die Sekante steigt.</li>
+            <li>Auf [−1; 1]: f(−1) = 2 und f(1) = −2, Änderungsrate −4 : 2 = −2. <strong>Negativ</strong>: Der Graph liegt am Ende tiefer, die Sekante fällt.</li>
+            <li>Auf [−2; 1]: f(−2) = −2 und f(1) = −2, Änderungsrate 0 : 3 = 0. <strong>Null</strong>: Anfang und Ende liegen gleich hoch, die Sekante ist waagerecht.</li>
+          </ul>
+          <p>Achtung: Im Bild steigt und fällt der Graph auf [−2; 1], obwohl die Änderungsrate 0 ist. Die durchschnittliche Änderungsrate vergleicht nur <strong>Anfang und Ende</strong>. Was dazwischen passiert, sieht man ihr nicht an.</p>
+          <p>Probiere es aus: Finde weitere Intervalle, auf denen die Änderungsrate 0 ist. Gibt es ein Intervall, auf dem sie positiv ist, obwohl der Graph zwischendurch fällt?</p>
+        </div>
+        <div id="labor-vorzeichen"></div>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li>Die <strong>durchschnittliche Änderungsrate</strong> von f auf [a; b] ist der Differenzenquotient <span class="bruch"><span>f(b) − f(a)</span><span>b − a</span></span>.</li>
+          <li>Sie ist die <strong>Steigung der Sekante</strong> durch <span class="nowrap">P(a | f(a))</span> und <span class="nowrap">Q(b | f(b))</span>.</li>
+          <li>Im Sachzusammenhang ist sie eine Änderung <strong>pro Einheit</strong>, z. B. °C pro Stunde oder Meter pro Minute.</li>
+          <li>Positiv: im Mittel steigend. Negativ: im Mittel fallend. Null: Anfangs- und Endwert sind gleich.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Mit dem Funktionsterm</h3>
+          <p>f(x) = x<sup>3</sup> − 2x auf [−1; 2]</p>
+          <p>f(−1) = (−1)<sup>3</sup> − 2 · (−1) = −1 + 2 = 1<br>f(2) = 8 − 4 = 4</p>
+          <p>Änderungsrate: <span class="bruch"><span>4 − 1</span><span>2 − (−1)</span></span> = <span class="bruch"><span>3</span><span>3</span></span> = 1</p>
+        </div>
+        <div class="karte">
+          <h3>Im Sachzusammenhang</h3>
+          <p>Ein Heißluftballon ist nach 10 Minuten in 300 m Höhe, nach 25 Minuten in 120 m Höhe.</p>
+          <p>Änderungsrate: <span class="bruch"><span>120 m − 300 m</span><span>25 min − 10 min</span></span> = <span class="bruch"><span>−180 m</span><span>15 min</span></span> = −12 m pro Minute</p>
+          <p>Der Ballon sinkt in dieser Zeit im Mittel um 12 Meter pro Minute.</p>
+        </div>
+        <div class="karte">
+          <h3>Auch für andere Funktionen</h3>
+          <p>f(x) = √x auf [1; 9]</p>
+          <p>f(1) = 1 und f(9) = 3</p>
+          <p>Änderungsrate: <span class="bruch"><span>3 − 1</span><span>9 − 1</span></span> = <span class="bruch"><span>2</span><span>8</span></span> = 0,25</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Nicht geteilt</h3>
+          <p>f(b) − f(a) ist nur die <strong>Änderung</strong>. Erst wenn du durch b − a teilst, erhältst du die Änderung pro x-Einheit, also die Änderungsrate.</p>
+        </div>
+        <div class="karte">
+          <h3>Reihenfolge gemischt</h3>
+          <p>Falsch: <span class="bruch"><span>f(b) − f(a)</span><span>a − b</span></span>. Dann stimmt das Vorzeichen nicht. Rechne oben und unten in derselben Reihenfolge: Ende minus Anfang.</p>
+        </div>
+        <div class="karte">
+          <h3>Klammern vergessen</h3>
+          <p>f(x) = x<sup>2</sup> auf [−3; 1]: Unten steht 1 − (−3) = 4, nicht 1 − 3. Und f(−3) = (−3)<sup>2</sup> = 9, nicht −9. Ergebnis: <span class="bruch"><span>1 − 9</span><span>4</span></span> = −2.</p>
+        </div>
+        <div class="karte">
+          <h3>Null heißt nicht konstant</h3>
+          <p>Ist die Änderungsrate 0, sind nur Anfangs- und Endwert gleich. Dazwischen kann der Graph steigen und fallen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Ergebnisse, die keine ganzen Zahlen sind, kannst du als Bruch (z. B. 2/3) oder mit Komma (z. B. 0,75) eingeben.</p>
+      <div class="karte">
+        <h3>Übung 1: Änderungsrate am Graphen</h3>
+        <div id="graph"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Änderungsrate mit dem Funktionsterm</h3>
+        <div id="term"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Änderungsrate im Sachzusammenhang</h3>
+        <div id="sache"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Positiv, negativ oder null?</h3>
+        <div id="vorzeichen"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

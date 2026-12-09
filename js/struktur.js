@@ -133,7 +133,7 @@ const STRUKTUR = {
     {
       ordner: "klasse-11",
       titel: "Klasse 11",
-      text: "Funktionen und ganzrationale Funktionen",
+      text: "Funktionen, ganzrationale Funktionen und Ableitungen",
       kinder: [
         {
           ordner: "funktionen",
@@ -196,6 +196,28 @@ const STRUKTUR = {
               ordner: "transformationen",
               titel: "Transformationen",
               text: "g(x) = f(x − d) + e und mehr"
+            }
+          ]
+        },
+        {
+          ordner: "ableitungen",
+          titel: "Ableitungen",
+          text: "Änderungsraten und Steigungen",
+          kinder: [
+            {
+              ordner: "durchschnittliche-aenderungsrate",
+              titel: "Durchschnittliche Änderungsrate",
+              text: "Differenzenquotient und Sekantensteigung"
+            },
+            {
+              ordner: "momentane-aenderungsrate",
+              titel: "Momentane Änderungsrate",
+              text: "Tangentensteigung und f′(x₀)"
+            },
+            {
+              ordner: "h-methode",
+              titel: "Die h-Methode",
+              text: "Den Grenzwert des Differenzenquotienten berechnen"
             }
           ]
         }
