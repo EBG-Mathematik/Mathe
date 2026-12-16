@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Abbrechende und periodische Dezimalzahlen – Klasse 6</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-6/dezimalzahlen/abbrechend-und-periodisch">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Abbrechende und periodische Dezimalzahlen</h1>
+    <p class="einleitung">Hier lernst du, wie du jeden Bruch durch Dividieren in eine Dezimalzahl umwandelst und warum manche Dezimalzahlen nie aufhören.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Ein Bruch ist eine Division</h2>
+      <div class="karte">
+        <p>Der Bruchstrich bedeutet <strong>geteilt durch</strong>: <span class="bruch" role="img" aria-label="3 durch 8"><span>3</span><span>8</span></span> = 3 : 8. Rechnest du die Division schriftlich aus, bekommst du die Dezimalzahl. Wenn die Ganzen nicht reichen, schreibst du ein Komma und hängst Nullen an.</p>
+        <div class="tabelle"><table>
+          <tr><th scope="col">Rechnung</th><th scope="col">Ziffer</th><th scope="col">Rest</th></tr>
+          <tr><td>3 : 8</td><td>0,</td><td>3</td></tr>
+          <tr><td>30 : 8</td><td>3</td><td>6</td></tr>
+          <tr><td>60 : 8</td><td>7</td><td>4</td></tr>
+          <tr><td>40 : 8</td><td>5</td><td><strong>0</strong></td></tr>
+        </table></div>
+        <p>Der Rest ist 0, die Division <strong>geht auf</strong>. Die Dezimalzahl hört auf:</p>
+        <p class="gleichung"><span class="bruch" role="img" aria-label="3 durch 8"><span>3</span><span>8</span></span> <span>=</span> 0,375</p>
+        <p>So eine Dezimalzahl heißt <strong>abbrechende Dezimalzahl</strong>.</p>
+      </div>
+
+      <h2>Periodische Dezimalzahlen</h2>
+      <div class="karte">
+        <p>Rechne nun <span class="bruch" role="img" aria-label="1 durch 6"><span>1</span><span>6</span></span> = 1 : 6.</p>
+        <div class="tabelle"><table>
+          <tr><th scope="col">Rechnung</th><th scope="col">Ziffer</th><th scope="col">Rest</th></tr>
+          <tr><td>1 : 6</td><td>0,</td><td>1</td></tr>
+          <tr><td>10 : 6</td><td>1</td><td><strong>4</strong></td></tr>
+          <tr><td>40 : 6</td><td>6</td><td><strong>4</strong></td></tr>
+          <tr><td>40 : 6</td><td>6</td><td><strong>4</strong></td></tr>
+          <tr><td>…</td><td>…</td><td>…</td></tr>
+        </table></div>
+        <p>Der Rest 4 kommt <strong>immer wieder</strong>. Deshalb kommt auch die Ziffer 6 immer wieder, die Division geht nie auf: 0,16666… Die Ziffern, die sich wiederholen, heißen <strong>Periode</strong>. Man schreibt einen Strich darüber:</p>
+        <p class="gleichung"><span class="bruch" role="img" aria-label="1 durch 6"><span>1</span><span>6</span></span> <span>=</span> 0,1666… <span>=</span> <strong>0,1<span class="periode">6</span></strong></p>
+        <p>Man liest „null Komma eins Periode sechs“. So eine Zahl heißt <strong>periodische Dezimalzahl</strong>.</p>
+        <p>Die Periode kann direkt hinter dem Komma beginnen oder erst später. Sie kann auch aus mehreren Ziffern bestehen:</p>
+        <div class="tabelle"><table>
+          <tr><th scope="col">Bruch</th><th scope="col">ausgeschrieben</th><th scope="col">mit Periode</th></tr>
+          <tr><td><span class="bruch" role="img" aria-label="1 durch 3"><span>1</span><span>3</span></span></td><td>0,3333…</td><td><strong>0,<span class="periode">3</span></strong></td></tr>
+          <tr><td><span class="bruch" role="img" aria-label="5 durch 11"><span>5</span><span>11</span></span></td><td>0,454545…</td><td><strong>0,<span class="periode">45</span></strong></td></tr>
+          <tr><td><span class="bruch" role="img" aria-label="5 durch 12"><span>5</span><span>12</span></span></td><td>0,41666…</td><td><strong>0,41<span class="periode">6</span></strong></td></tr>
+          <tr><td><span class="bruch" role="img" aria-label="1 durch 7"><span>1</span><span>7</span></span></td><td>0,142857142857…</td><td><strong>0,<span class="periode">142857</span></strong></td></tr>
+        </table></div>
+      </div>
+
+      <h2>Warum muss sich etwas wiederholen?</h2>
+      <div class="karte">
+        <p>Beim Teilen durch 7 kann der Rest nur 0, 1, 2, 3, 4, 5 oder 6 sein. Ist der Rest nie 0, muss nach höchstens 6 Schritten ein Rest zum zweiten Mal kommen. Ab dann wiederholt sich alles. Deshalb ist jeder Bruch entweder eine <strong>abbrechende</strong> oder eine <strong>periodische</strong> Dezimalzahl.</p>
+      </div>
+
+      <h2>Vorher erkennen: Schau auf den Nenner</h2>
+      <div class="karte">
+        <p>Eine abbrechende Dezimalzahl entsteht genau dann, wenn du den Bruch auf 10, 100, 1000 … erweitern kannst. Das geht nur, wenn im Nenner <strong>nur die Faktoren 2 und 5</strong> stecken, denn 10 = 2 · 5.</p>
+        <ol>
+          <li><strong>Kürze</strong> den Bruch vollständig.</li>
+          <li>Zerlege den Nenner in Faktoren.</li>
+          <li>Nur 2 und 5? Dann <strong>abbrechend</strong>. Ein anderer Faktor (3, 7, 11 …)? Dann <strong>periodisch</strong>.</li>
+        </ol>
+        <div class="tabelle"><table>
+          <tr><th scope="col">Nenner</th><th scope="col">Faktoren</th><th scope="col">Dezimalzahl</th></tr>
+          <tr><td>8</td><td>2 · 2 · 2</td><td>abbrechend</td></tr>
+          <tr><td>20</td><td>2 · 2 · 5</td><td>abbrechend</td></tr>
+          <tr><td>6</td><td>2 · <strong>3</strong></td><td>periodisch</td></tr>
+          <tr><td>15</td><td><strong>3</strong> · 5</td><td>periodisch</td></tr>
+        </table></div>
+      </div>
+
+      <h2>Periodische Zahlen als Bruch</h2>
+      <div class="karte">
+        <p>Diese Brüche solltest du kennen:</p>
+        <p class="gleichung">0,<span class="periode">1</span> <span>=</span> <span class="bruch" role="img" aria-label="1 durch 9"><span>1</span><span>9</span></span> <span>und</span> 0,<span class="periode">01</span> <span>=</span> <span class="bruch" role="img" aria-label="1 durch 99"><span>1</span><span>99</span></span></p>
+        <p>Daraus folgt: Beginnt die Periode direkt hinter dem Komma, steht die Periode im Zähler. Im Nenner steht für jede Ziffer der Periode eine 9:</p>
+        <p class="gleichung">0,<span class="periode">4</span> <span>=</span> <span class="bruch" role="img" aria-label="4 durch 9"><span>4</span><span>9</span></span> <span>und</span> 0,<span class="periode">27</span> <span>=</span> <span class="bruch" role="img" aria-label="27 durch 99"><span>27</span><span>99</span></span> <span>=</span> <span class="bruch" role="img" aria-label="3 durch 11"><span>3</span><span>11</span></span></p>
+      </div>
+
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li>Jeden Bruch kannst du durch <strong>Dividieren</strong> in eine Dezimalzahl umwandeln: Zähler geteilt durch Nenner.</li>
+          <li>Geht die Division auf, ist die Dezimalzahl <strong>abbrechend</strong>. Wiederholt sich ein Rest, ist sie <strong>periodisch</strong>.</li>
+          <li>Die Periode bekommt einen Strich: 0,1666… = 0,1<span class="periode">6</span>.</li>
+          <li>Gekürzter Nenner mit <strong>nur den Faktoren 2 und 5</strong> → abbrechend, sonst periodisch.</li>
+          <li>Periodische Zahlen kannst du nicht genau mit endlich vielen Stellen schreiben. Für Rechnungen wird oft <strong>gerundet</strong>: <span class="bruch" role="img" aria-label="2 durch 3"><span>2</span><span>3</span></span> ≈ 0,67.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Periode mit zwei Ziffern</h3>
+          <p>Rechne 3 : 11.</p>
+          <p>30 : 11 = 2 Rest 8, 80 : 11 = 7 Rest 3, 30 : 11 = 2 Rest 8 … Der Rest 8 kommt wieder.</p>
+          <p class="gleichung"><span class="bruch" role="img" aria-label="3 durch 11"><span>3</span><span>11</span></span> <span>=</span> 0,<span class="periode">27</span></p>
+        </div>
+        <div class="karte">
+          <h3>Mit Ganzen</h3>
+          <p>Rechne 7 : 3.</p>
+          <p>7 : 3 = 2 Rest 1, 10 : 3 = 3 Rest 1 …</p>
+          <p class="gleichung"><span class="bruch" role="img" aria-label="7 durch 3"><span>7</span><span>3</span></span> <span>=</span> 2,<span class="periode">3</span></p>
+        </div>
+        <div class="karte">
+          <h3>Erst kürzen</h3>
+          <p>Ist <span class="bruch" role="img" aria-label="9 durch 12"><span>9</span><span>12</span></span> periodisch? Im Nenner steckt 3. Aber kürze zuerst:</p>
+          <p class="gleichung"><span class="bruch" role="img" aria-label="9 durch 12"><span>9</span><span>12</span></span> <span>=</span> <span class="bruch" role="img" aria-label="3 durch 4"><span>3</span><span>4</span></span> <span>=</span> 0,75</p>
+          <p>4 = 2 · 2, also abbrechend.</p>
+        </div>
+        <div class="karte">
+          <h3>Runden</h3>
+          <p>Runde <span class="bruch" role="img" aria-label="2 durch 3"><span>2</span><span>3</span></span> = 0,<span class="periode">6</span> auf Hundertstel.</p>
+          <p>0,6666… Rechts von der Hundertstelstelle steht 6, also aufrunden.</p>
+          <p class="gleichung"><span class="bruch" role="img" aria-label="2 durch 3"><span>2</span><span>3</span></span> <span>≈</span> 0,67</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Der Strich gehört an die richtige Stelle</h3>
+          <p class="gleichung">0,1<span class="periode">6</span> <span>≠</span> 0,<span class="periode">16</span></p>
+          <p>0,1<span class="periode">6</span> = 0,1666…, aber 0,<span class="periode">16</span> = 0,161616… Nur die Ziffern, die sich wiederholen, bekommen den Strich.</p>
+        </div>
+        <div class="karte">
+          <h3>Gerundet ist nicht gleich</h3>
+          <p class="gleichung"><span class="bruch" role="img" aria-label="1 durch 3"><span>1</span><span>3</span></span> <span>≠</span> 0,33</p>
+          <p>0,33 ist etwas kleiner als <span class="bruch" role="img" aria-label="1 durch 3"><span>1</span><span>3</span></span>. Richtig ist <span class="bruch" role="img" aria-label="1 durch 3"><span>1</span><span>3</span></span> = 0,<span class="periode">3</span> oder <span class="bruch" role="img" aria-label="1 durch 3"><span>1</span><span>3</span></span> ≈ 0,33.</p>
+        </div>
+        <div class="karte">
+          <h3>Nicht nur auf den Nenner starren</h3>
+          <p><span class="bruch" role="img" aria-label="3 durch 15"><span>3</span><span>15</span></span> sieht periodisch aus, weil 15 = 3 · 5. Gekürzt ist es aber <span class="bruch" role="img" aria-label="1 durch 5"><span>1</span><span>5</span></span> = 0,2. Erst kürzen, dann entscheiden.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Dezimalzahlen schreibst du mit Komma. Die Periode trägst du in das Feld mit dem dicken Strich ein.</p>
+      <div class="karte">
+        <h3>Übung 1: Abbrechend oder periodisch?</h3>
+        <div id="erkennen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Bruch → Dezimalzahl</h3>
+        <div id="dividieren"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Die richtige Schreibweise</h3>
+        <div id="schreibweise"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Vergleichen</h3>
+        <div id="vergleichen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: Periodische Zahl → Bruch</h3>
+        <div id="inbruch"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 6: Runden</h3>
+        <div id="runden"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

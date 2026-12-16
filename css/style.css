@@ -384,3 +384,8 @@ footer a { display: flex; align-items: center; min-height: 44px; color: var(--le
 .rechenzeilen li { margin-bottom: .6rem; }
 .rechenzeilen li::marker { content: "Zeile " counter(list-item) ":  "; color: var(--leise); font-size: 1rem; }
 .rechenzeilen + .art { flex-wrap: wrap; margin-bottom: 1rem; }
+/* Periodische Dezimalzahlen */
+.periode { border-top: 2px solid currentColor; padding-top: .05em; }
+.periode-eingabe { display: inline-flex; align-items: flex-start; gap: .5rem; }
+.periode-eingabe label { display: flex; flex-direction: column; align-items: center; gap: .2rem; font-size: .8rem; color: var(--leise); }
+.periode-eingabe .periode-feld { border-top: 6px solid var(--schrift); }

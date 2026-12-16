@@ -67,6 +67,11 @@ const STRUKTUR = {
               ordner: "vergleichen-und-runden",
               titel: "Dezimalzahlen vergleichen und runden",
               text: "Erklärung, Beispiele und Übungen"
+            },
+            {
+              ordner: "abbrechend-und-periodisch",
+              titel: "Abbrechende und periodische Dezimalzahlen",
+              text: "Erklärung, Beispiele und Übungen"
             }
           ]
         }
