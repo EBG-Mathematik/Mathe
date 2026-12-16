@@ -198,3 +198,33 @@ kbd {
   .nebeneinander .antworten { grid-template-columns: 1fr; max-height: none; }
   .nebeneinander .antworten button { padding-left: 2.6rem; }
 }
+
+/* ---------- Spielmodus wählen ---------- */
+#spiel[data-modus="solo"] .nur-duell, #spiel[data-modus="duell"] .nur-solo { display: none !important; }
+.modus { display: inline-flex; border-radius: 24px; padding: 6px; gap: 6px; margin-bottom: 1.5rem; }
+.modus button { display: grid; justify-items: center; gap: .1rem; min-width: 11rem; min-height: 0; padding: .7rem 1.2rem; border-radius: 18px; }
+.modus button strong { font-size: 1.25rem; }
+.modus button span:last-child { font-weight: 600; color: #64748b; }
+.modus-bild { font-size: 2rem; line-height: 1.1; }
+
+/* ---------- Allein: Punkte-Jagd ---------- */
+.solo #arena { grid-template-columns: minmax(0, 46rem); justify-content: center; grid-template-areas: "mitte" "p0"; }
+.solo #panel1, .solo #seil, .solo #punkte1 { display: none; }
+.solo .antworten { grid-template-columns: 1fr 1fr; }
+.solo .antworten button { padding-left: 2.4rem; }
+.solo #punkte0 { min-width: 6rem; font-variant-numeric: tabular-nums; }
+.zeitleiste { height: 22px; border-radius: 999px; background: #fff; box-shadow: inset 0 2px 4px rgb(0 0 0 / .12); overflow: hidden; margin: .4rem 0 .2rem; }
+#zeitbalken { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #22c55e, #84cc16); transform-origin: left; }
+#zeitbalken.knapp { background: linear-gradient(90deg, #f59e0b, #facc15); }
+#zeitbalken.sehr-knapp { background: linear-gradient(90deg, #dc2626, #f97316); }
+.meldung-gross .plus { color: var(--gruen); }
+.meldung-gross .minus { color: var(--rot); }
+.punkte.hupf { animation: ploppen .4s cubic-bezier(.3, 1.6, .5, 1); }
+.sterne { font-size: 3rem; letter-spacing: .2em; margin: 0; color: #facc15; text-shadow: 0 3px 0 #ca8a04; }
+.sterne .leer { color: #e2e8f0; text-shadow: none; }
+@media (min-width: 44.01rem) { .solo .antworten { max-height: 22rem; } }
+/* Allein: Karte nicht auf Bildschirmhöhe strecken, Knöpfe mit fester Höhe */
+.solo #arena { height: auto; grid-template-rows: auto auto; }
+.solo .panel { display: block; }
+.solo .antworten { max-height: none; grid-auto-rows: minmax(100px, auto); }
+@media (max-height: 700px) { .solo .antworten { grid-auto-rows: minmax(76px, auto); } }

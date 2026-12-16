@@ -15,27 +15,32 @@
 <body data-pfad="klasse-6/dezimalzahlen/groessen-duell" class="spielseite">
   <nav id="pfad" aria-label="Pfad"></nav>
   <main class="spiel-main">
-    <div id="spiel" class="nebeneinander">
+    <div id="spiel" class="nebeneinander" data-modus="duell">
 
       <!-- Startbildschirm -->
       <section id="start" class="bildschirm">
         <h1 class="logo">Größen-<span>Duell</span></h1>
-        <p class="untertitel">Tauziehen für zwei: Wer kennt sich besser mit Euro, Metern und Kilogramm aus?</p>
+        <p class="untertitel">Wer kennt sich am besten mit Euro, Metern und Kilogramm aus?</p>
+
+        <div class="modus wahl" role="group" aria-label="Spielmodus" data-wahl="modus">
+          <button type="button" data-wert="duell" aria-pressed="true"><span class="modus-bild" aria-hidden="true">🪢</span><strong>Zu zweit</strong><span>Tauziehen</span></button>
+          <button type="button" data-wert="solo" aria-pressed="false"><span class="modus-bild" aria-hidden="true">⏱️</span><strong>Allein</strong><span>Punkte-Jagd</span></button>
+        </div>
 
         <div class="teams">
           <label class="team links">
-            <span>Team links</span>
+            <span id="name0-titel">Team links</span>
             <input id="name0" value="Blau" maxlength="14" autocomplete="off">
           </label>
-          <span class="gegen" aria-hidden="true">gegen</span>
-          <label class="team rechts">
+          <span class="gegen nur-duell" aria-hidden="true">gegen</span>
+          <label class="team rechts nur-duell">
             <span>Team rechts</span>
             <input id="name1" value="Orange" maxlength="14" autocomplete="off">
           </label>
         </div>
 
         <div class="einstellungen">
-          <div class="einstellung">
+          <div class="einstellung nur-duell">
             <span class="einstellung-titel" id="titel-laenge">Seillänge</span>
             <div class="wahl" role="group" aria-labelledby="titel-laenge" data-wahl="ziel">
               <button type="button" data-wert="3" aria-pressed="false">Kurz</button>
@@ -43,23 +48,38 @@
               <button type="button" data-wert="7" aria-pressed="false">Lang</button>
             </div>
           </div>
-          <div class="einstellung">
+          <div class="einstellung nur-duell">
             <span class="einstellung-titel" id="titel-sitz">Sitzordnung</span>
             <div class="wahl" role="group" aria-labelledby="titel-sitz" data-wahl="sitz">
               <button type="button" data-wert="nebeneinander" aria-pressed="true">Nebeneinander</button>
               <button type="button" data-wert="gegenueber" aria-pressed="false">Gegenüber (Tablet)</button>
             </div>
           </div>
+          <div class="einstellung nur-solo">
+            <span class="einstellung-titel" id="titel-fragen">Anzahl Fragen</span>
+            <div class="wahl" role="group" aria-labelledby="titel-fragen" data-wahl="fragen">
+              <button type="button" data-wert="10" aria-pressed="true">10</button>
+              <button type="button" data-wert="15" aria-pressed="false">15</button>
+              <button type="button" data-wert="20" aria-pressed="false">20</button>
+            </div>
+          </div>
         </div>
 
         <div class="regeln">
           <h2>So geht's</h2>
-          <ul>
+          <ul class="nur-duell">
             <li>Beide bekommen dieselbe Frage. Wer <strong>zuerst richtig</strong> antwortet, zieht das Seil ein Stück zu sich.</li>
             <li>Wer <strong>falsch</strong> antwortet, ist für diese Frage raus. Also lieber kurz nachdenken!</li>
             <li>Wer die Fahne über die eigene Linie zieht, gewinnt.</li>
             <li>Am Tablet tippt ihr auf die Antworten. Am Laptop drückt Team links <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> und Team rechts <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd>.</li>
             <li>Die Fragen werden mit der Zeit schwieriger.</li>
+          </ul>
+          <ul class="nur-solo">
+            <li>Für jede Frage hast du <strong>15 Sekunden</strong>. Die Leiste zeigt, wie viel Zeit noch bleibt.</li>
+            <li>Richtig: <strong>50 Punkte</strong> plus bis zu <strong>100 Punkte</strong> Tempo-Bonus. Je schneller, desto mehr.</li>
+            <li>Falsch: <strong>50 Punkte Abzug</strong>. Zeit abgelaufen: 0 Punkte.</li>
+            <li>Tippe auf die Antworten oder drücke <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> (oder <kbd>1</kbd> bis <kbd>4</kbd>).</li>
+            <li>Die Fragen werden mit der Zeit schwieriger. Schaffst du drei Sterne?</li>
           </ul>
         </div>
 
@@ -81,6 +101,7 @@
             <span class="anzeige-mitte"><span id="fragenummer">Frage 1</span><span id="meldung" class="meldung-gross" aria-live="assertive"></span></span>
             <span class="punkte rechts" id="punkte1">0</span>
           </div>
+          <div class="zeitleiste nur-solo" aria-hidden="true"><div id="zeitbalken"></div></div>
           <svg id="seil" viewBox="0 0 1000 220" role="img" aria-label="Tauziehen: Die Fahne zeigt, wer vorne liegt">
             <defs>
               <linearGradient id="wiese" x1="0" y1="0" x2="0" y2="1">
@@ -128,6 +149,7 @@
       <section id="ende" class="bildschirm" hidden>
         <div class="pokal" aria-hidden="true">🏆</div>
         <h2 id="sieger"></h2>
+        <p id="sterne" class="sterne nur-solo" aria-live="polite"></p>
         <p id="statistik"></p>
         <div class="ende-knoepfe">
           <button type="button" id="revanche" class="los-knopf">Revanche!</button>

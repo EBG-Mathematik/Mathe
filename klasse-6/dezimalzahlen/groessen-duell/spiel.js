@@ -113,11 +113,21 @@ function frageErzeugen(stufe) {
 /* ---------- Spiel ---------- */
 const $ = (id) => document.getElementById(id);
 const TASTEN = [["a", "s", "d", "f"], ["h", "j", "k", "l"]];
-const einstellung = { ziel: 5, sitz: "nebeneinander" };
+const einstellung = { modus: "duell", ziel: 5, sitz: "nebeneinander", fragen: 10 };
 const spiel = { pos: 0, nr: 0, frage: null, reihenfolge: [[], []], gesperrt: [false, false], offen: false, richtig: [0, 0], namen: ["Blau", "Orange"], laeuft: false };
 const uhr = [];   // laufende Zeitgeber, damit "Zum Start" alles stoppt
 const spaeter = (f, ms) => uhr.push(setTimeout(f, ms));
-const stufe = () => (spiel.nr <= 4 ? 1 : spiel.nr <= 10 ? 2 : 3);
+const istSolo = () => einstellung.modus === "solo";
+const spieler = () => (istSolo() ? [0] : [0, 1]);
+function stufe() {
+  if (!istSolo()) return spiel.nr <= 4 ? 1 : spiel.nr <= 10 ? 2 : 3;
+  const anteil = spiel.nr / einstellung.fragen;     // allein: Stufen über die ganze Runde verteilt
+  return anteil <= 0.3 ? 1 : anteil <= 0.65 ? 2 : 3;
+}
+
+/* Allein: Punkte-Jagd. Richtig: 50 Punkte + bis zu 100 Punkte Tempo-Bonus. Falsch: 50 Punkte Abzug. */
+const ZEIT = 15000;
+const solo = { punkte: 0, richtig: 0, falsch: 0, zeiten: [], start: 0, raf: 0, rekord: 0 };   // Rekord nur, solange die Seite offen ist
 
 function zeigeBildschirm(name) {
   for (const b of ["start", "arena", "ende"]) $(b).hidden = b !== name;
@@ -138,8 +148,14 @@ document.querySelectorAll(".wahl").forEach((gruppe) => {
     const knopf = ev.target.closest("button");
     if (!knopf) return;
     gruppe.querySelectorAll("button").forEach((k) => k.setAttribute("aria-pressed", String(k === knopf)));
-    const wert = knopf.dataset.wert;
-    einstellung[gruppe.dataset.wahl] = gruppe.dataset.wahl === "ziel" ? Number(wert) : wert;
+    const wert = knopf.dataset.wert, art = gruppe.dataset.wahl;
+    einstellung[art] = art === "ziel" || art === "fragen" ? Number(wert) : wert;
+    if (art === "modus") {
+      $("spiel").dataset.modus = wert;
+      $("name0-titel").textContent = wert === "solo" ? "Dein Name" : "Team links";
+      if (wert === "solo" && $("name0").value === "Blau") $("name0").value = "";
+      if (wert === "duell" && !$("name0").value.trim()) $("name0").value = "Blau";
+    }
   });
 });
 
@@ -155,9 +171,12 @@ function seilZeichnen() {
 }
 
 function starten() {
-  spiel.namen = [0, 1].map((i) => $("name" + i).value.trim() || ["Blau", "Orange"][i]);
-  spiel.pos = 0; spiel.nr = 0; spiel.richtig = [0, 0]; spiel.laeuft = true;
-  document.getElementById("spiel").className = einstellung.sitz;
+  spiel.namen = [0, 1].map((i) => $("name" + i).value.trim() || (istSolo() ? ["Du", ""] : ["Blau", "Orange"])[i]);
+  spiel.pos = 0; spiel.nr = 0; spiel.richtig = [0, 0]; spiel.laeuft = true; spiel.frage = null;
+  Object.assign(solo, { punkte: 0, richtig: 0, falsch: 0, zeiten: [] });
+  $("spiel").className = istSolo() ? "nebeneinander solo" : einstellung.sitz;
+  $("revanche").textContent = istSolo() ? "Nochmal!" : "Revanche!";
+  zeitbalkenSetzen(1);
   $("ziel0").setAttribute("transform", "translate(200 176)");
   $("ziel1").setAttribute("transform", "translate(800 176)");
   [0, 1].forEach((s) => {
@@ -177,15 +196,16 @@ function starten() {
 
 function neueFrage() {
   if (!spiel.laeuft) return;
+  if (istSolo() && spiel.nr >= einstellung.fragen) { beendenSolo(); return; }
   spiel.nr++;
   let f;
   do { f = frageErzeugen(stufe()); } while (spiel.frage && f.frage === spiel.frage.frage);
   spiel.frage = f;
   spiel.gesperrt = [false, false];
   spiel.offen = true;
-  $("fragenummer").textContent = `Frage ${spiel.nr}`;
+  $("fragenummer").textContent = istSolo() ? `Frage ${spiel.nr} von ${einstellung.fragen}` : `Frage ${spiel.nr}`;
   $("meldung").replaceChildren();
-  [0, 1].forEach((s) => {
+  spieler().forEach((s) => {
     spiel.reihenfolge[s] = mischen(f.optionen);
     const panel = $("panel" + s);
     panel.querySelector(".frage").textContent = f.frage;
@@ -198,17 +218,92 @@ function neueFrage() {
       return knopf;
     }));
   });
+  if (istSolo()) uhrStarten();
+}
+
+/* ---------- Zeitleiste (nur allein) ---------- */
+function zeitbalkenSetzen(anteil) {
+  const balken = $("zeitbalken");
+  balken.style.transform = `scaleX(${anteil})`;
+  balken.className = anteil < 0.2 ? "sehr-knapp" : anteil < 0.45 ? "knapp" : "";
+}
+function uhrStarten() {
+  solo.start = performance.now();
+  cancelAnimationFrame(solo.raf);
+  const tick = (jetzt) => {
+    if (!spiel.offen) return;
+    const rest = Math.max(0, 1 - (jetzt - solo.start) / ZEIT);
+    zeitbalkenSetzen(rest);
+    if (rest <= 0) zeitAbgelaufen();
+    else solo.raf = requestAnimationFrame(tick);
+  };
+  solo.raf = requestAnimationFrame(tick);
+}
+function zeitAbgelaufen() {
+  spiel.offen = false;
+  richtigeZeigen();
+  meldung(["Zeit um! 0 Punkte", "minus"], [spiel.frage.erklaerung, "erklaerung"]);
+  spaeter(neueFrage, 2600);
+}
+function punkteZeigen() {
+  const anzeige = $("punkte0");
+  anzeige.textContent = solo.punkte;
+  anzeige.classList.remove("hupf");
+  void anzeige.getBoundingClientRect();
+  anzeige.classList.add("hupf");
+}
+
+function antwortenSolo(i) {
+  if (!spiel.offen) return;
+  spiel.offen = false;
+  cancelAnimationFrame(solo.raf);
+  const vergangen = performance.now() - solo.start;
+  const rest = Math.max(0, 1 - vergangen / ZEIT);
+  richtigeZeigen();
+  if (spiel.reihenfolge[0][i].richtig) {
+    const plus = 50 + Math.round(100 * rest);
+    solo.punkte += plus; solo.richtig++; solo.zeiten.push(vergangen);
+    meldung([`Richtig! +${plus} Punkte`, "plus"], [spiel.frage.erklaerung, "erklaerung"]);
+    punkteZeigen();
+    spaeter(neueFrage, 1600);
+  } else {
+    knoepfe(0)[i].classList.add("falsch");
+    solo.punkte = Math.max(0, solo.punkte - 50); solo.falsch++;
+    meldung(["Falsch! −50 Punkte", "minus"], [spiel.frage.erklaerung, "erklaerung"]);
+    punkteZeigen();
+    spaeter(neueFrage, 2600);
+  }
+}
+
+function beendenSolo() {
+  spiel.laeuft = false;
+  const n = einstellung.fragen, anteil = solo.punkte / (n * 150);
+  const sterne = anteil >= 0.7 ? 3 : anteil >= 0.45 ? 2 : anteil >= 0.2 ? 1 : 0;
+  const neuerRekord = solo.punkte > solo.rekord && solo.rekord > 0;
+  solo.rekord = Math.max(solo.rekord, solo.punkte);
+  const sieger = $("sieger");
+  sieger.textContent = `${spiel.namen[0]}: ${solo.punkte} Punkte`;
+  sieger.className = "links";
+  $("sterne").replaceChildren(...[0, 1, 2].map((k) => el("span", { class: k < sterne ? "" : "leer" }, "★")));
+  $("sterne").setAttribute("aria-label", `${sterne} von 3 Sternen`);
+  const schnitt = solo.zeiten.length ? (solo.zeiten.reduce((a, b) => a + b, 0) / solo.zeiten.length / 1000).toFixed(1).replace(".", ",") : null;
+  $("statistik").textContent = `Richtig: ${solo.richtig} von ${n}. Falsch: ${solo.falsch}.`
+    + (schnitt ? ` Im Schnitt ${schnitt} s pro richtiger Antwort.` : "")
+    + (neuerRekord ? " Neuer Rekord!" : solo.rekord > solo.punkte ? ` Dein Rekord heute: ${solo.rekord} Punkte.` : "");
+  zeigeBildschirm("ende");
+  if (sterne >= 2) konfetti(["#2563eb", "#facc15", "#22c55e", "#ec4899", "#f97316"]);
 }
 
 function knoepfe(s) { return [...$("panel" + s).querySelectorAll(".antworten button")]; }
 function richtigeZeigen() {
-  [0, 1].forEach((s) => knoepfe(s).forEach((k, i) => {
+  spieler().forEach((s) => knoepfe(s).forEach((k, i) => {
     k.disabled = true;
     if (spiel.reihenfolge[s][i].richtig) k.classList.add("richtig");
   }));
 }
 
 function antworten(s, i) {
+  if (istSolo()) { antwortenSolo(i); return; }
   if (!spiel.offen || spiel.gesperrt[s]) return;
   const knopf = knoepfe(s)[i];
   const seite = s === 0 ? "links" : "rechts";
@@ -254,6 +349,7 @@ function beenden(s) {
 
 function abbrechen() {
   spiel.laeuft = false; spiel.offen = false;
+  cancelAnimationFrame(solo.raf);
   while (uhr.length) clearTimeout(uhr.pop());
 }
 
@@ -264,6 +360,11 @@ $("zumstart").addEventListener("click", () => { abbrechen(); zeigeBildschirm("st
 document.addEventListener("keydown", (ev) => {
   if ($("arena").hidden || ev.target.matches("input") || ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const taste = ev.key.toLowerCase();
+  if (istSolo()) {
+    const i = [...TASTEN[0], ...TASTEN[1], "1", "2", "3", "4"].indexOf(taste) % 4;
+    if (i >= 0) { ev.preventDefault(); antworten(0, i); }
+    return;
+  }
   [0, 1].forEach((s) => {
     const i = TASTEN[s].indexOf(taste);
     if (i >= 0) { ev.preventDefault(); antworten(s, i); }
