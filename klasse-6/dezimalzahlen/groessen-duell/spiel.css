@@ -1,0 +1,169 @@
+/* Größen-Duell: eigenes, verspieltes Aussehen nur für diese Seite */
+.spielseite {
+  --blau: #2563eb; --blau-hell: #dbeafe; --blau-dunkel: #1e3a8a;
+  --orange: #f97316; --orange-hell: #ffedd5; --orange-dunkel: #9a3412;
+  --gruen: #16a34a; --rot: #dc2626;
+  background: linear-gradient(180deg, #bfe3ff 0%, #e8f5ff 55%, #fff7e6 100%) fixed;
+}
+.spiel-main { max-width: 76rem; padding-bottom: 2rem; }
+.bildschirm { animation: einblenden .35s ease-out; }
+@keyframes einblenden { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Start ---------- */
+#start {
+  background: #fff; border-radius: 28px; padding: clamp(1.25rem, 4vw, 2.5rem);
+  box-shadow: 0 12px 40px rgb(30 58 138 / .15); text-align: center;
+}
+.logo {
+  font-size: clamp(2.6rem, 8vw, 4.5rem); font-weight: 900; letter-spacing: -.02em; margin: 0;
+  color: var(--blau); text-shadow: 0 4px 0 var(--blau-hell);
+}
+.logo span { color: var(--orange); text-shadow: 0 4px 0 var(--orange-hell); }
+.untertitel { font-size: 1.2rem; color: #475569; margin: .5rem auto 1.75rem; max-width: 34rem; }
+
+.teams { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
+.team { display: flex; flex-direction: column; gap: .35rem; font-weight: 700; font-size: .95rem; }
+.team.links { color: var(--blau-dunkel); }
+.team.rechts { color: var(--orange-dunkel); }
+.team input {
+  width: 12rem; height: 56px; text-align: center; font: inherit; font-size: 1.35rem; font-weight: 800;
+  border-radius: 16px; border: 3px solid; background: #fff;
+}
+.team.links input { border-color: var(--blau); color: var(--blau); }
+.team.rechts input { border-color: var(--orange); color: var(--orange-dunkel); }
+.gegen { font-weight: 900; font-size: 1.3rem; color: #94a3b8; padding-top: 1.4rem; }
+
+.einstellungen { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+.einstellung { display: flex; flex-direction: column; gap: .4rem; align-items: center; }
+.einstellung-titel { font-weight: 700; color: #475569; }
+.wahl { display: flex; flex-wrap: wrap; justify-content: center; background: #eef2ff; border-radius: 999px; padding: 4px; gap: 4px; }
+.wahl button {
+  min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-weight: 700; color: #334155; cursor: pointer;
+}
+.wahl button[aria-pressed="true"] { background: #fff; color: var(--blau); box-shadow: 0 2px 8px rgb(0 0 0 / .12); }
+
+.regeln { text-align: left; max-width: 38rem; margin: 0 auto 1.75rem; background: #f8fafc; border-radius: 18px; padding: 1rem 1.25rem; }
+.regeln h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.regeln ul { margin: 0; padding-left: 1.2rem; }
+.regeln li { margin-bottom: .35rem; }
+kbd {
+  display: inline-block; min-width: 1.6em; padding: .05em .35em; border-radius: 6px; text-align: center;
+  font: 700 .85em system-ui, sans-serif; background: #fff; border: 1px solid #cbd5e1; border-bottom-width: 3px;
+}
+
+.los-knopf {
+  font: inherit; font-size: 1.6rem; font-weight: 900; color: #fff; cursor: pointer;
+  padding: .7rem 2.4rem; border: 0; border-radius: 999px;
+  background: linear-gradient(135deg, var(--orange), #ec4899);
+  box-shadow: 0 6px 0 #9d174d, 0 12px 24px rgb(236 72 153 / .35);
+  transition: transform .1s, box-shadow .1s;
+}
+.los-knopf:hover { transform: translateY(-2px) scale(1.03); }
+.los-knopf:active { transform: translateY(4px); box-shadow: 0 2px 0 #9d174d; }
+.zurueck-knopf {
+  font: inherit; font-size: 1.2rem; font-weight: 700; padding: .7rem 1.6rem; border-radius: 999px; cursor: pointer;
+  border: 3px solid #cbd5e1; background: #fff; color: #334155;
+}
+.hinweis { margin: 1.25rem 0 0; color: #64748b; }
+
+/* ---------- Spielfeld ---------- */
+#arena { display: grid; gap: 1rem; }
+.nebeneinander #arena { grid-template-columns: 1fr 1fr; grid-template-areas: "mitte mitte" "p0 p1"; }
+.gegenueber #arena { grid-template-columns: 1fr; grid-template-areas: "p0" "mitte" "p1"; }
+.gegenueber #panel0 { transform: rotate(180deg); }
+@media (max-width: 44rem) { .nebeneinander #arena { grid-template-columns: 1fr; grid-template-areas: "mitte" "p0" "p1"; } }
+#panel0 { grid-area: p0; }
+#panel1 { grid-area: p1; }
+.mitte { grid-area: mitte; position: relative; }
+
+.anzeige { display: flex; justify-content: space-between; align-items: center; margin-bottom: .25rem; font-weight: 800; color: #334155; }
+.punkte { min-width: 3rem; text-align: center; font-size: 1.6rem; color: #fff; border-radius: 12px; padding: .1rem .6rem; }
+.punkte.links { background: var(--blau); }
+.punkte.rechts { background: var(--orange); }
+#fragenummer { font-size: 1.1rem; background: #fff; border-radius: 999px; padding: .2rem 1rem; box-shadow: 0 2px 6px rgb(0 0 0 / .08); }
+
+#seil { display: block; width: 100%; height: auto; overflow: hidden; }
+.mittellinie { stroke: #fff; stroke-width: 4; stroke-dasharray: 10 10; }
+.ziellinie path { stroke-width: 4; stroke-linejoin: round; }
+.ziellinie.links path { stroke: var(--blau); fill: var(--blau); }
+.ziellinie.rechts path { stroke: var(--orange); fill: var(--orange); }
+#zug { transition: transform .7s cubic-bezier(.3, 1.5, .5, 1); }
+.tau { fill: none; stroke: #a16207; stroke-width: 9; stroke-linecap: round; }
+.fahne path { stroke: #b91c1c; stroke-width: 4; fill: #ef4444; }
+.fahne circle { fill: #ef4444; stroke: #fff; stroke-width: 3; }
+.figur { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .3s; }
+.figur.links .koerper, .figur.links .kopf { fill: var(--blau); }
+.figur.rechts .koerper, .figur.rechts .kopf { fill: var(--orange); }
+.figur .fuss { fill: #334155; }
+.figur .auge { fill: #fff; }
+.figur .pupille { fill: #0f172a; }
+.figur .mund { fill: none; stroke: #0f172a; stroke-width: 3; stroke-linecap: round; }
+.figur .arm { stroke: #0f172a; stroke-width: 7; stroke-linecap: round; }
+.figur.links.zieht { animation: ziehen-links .7s ease-in-out; }
+.figur.rechts.zieht { animation: ziehen-rechts .7s ease-in-out; }
+.figur.jubelt { animation: jubeln .6s ease-in-out infinite; }
+@keyframes ziehen-links { 30%, 70% { transform: rotate(-14deg); } }
+@keyframes ziehen-rechts { 30%, 70% { transform: rotate(14deg); } }
+@keyframes jubeln { 50% { transform: translateY(-18px); } }
+
+.meldung-gross {
+  min-height: 3.6rem; margin-top: .5rem; text-align: center; font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 800;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .25rem .6rem;
+}
+.meldung-gross:empty { visibility: hidden; }
+.meldung-gross > span { background: #fff; border-radius: 16px; padding: .4rem 1.2rem; box-shadow: 0 4px 14px rgb(0 0 0 / .1); animation: ploppen .35s cubic-bezier(.3, 1.6, .5, 1); }
+.meldung-gross .links { color: var(--blau); }
+.meldung-gross .rechts { color: var(--orange-dunkel); }
+.meldung-gross .zaehler { font-size: 3rem; color: #ec4899; padding: .1rem 1.5rem; }
+.meldung-gross .erklaerung { color: #334155; font-weight: 700; font-size: .85em; }
+@keyframes ploppen { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.panel { background: #fff; border-radius: 22px; padding: 1rem 1.1rem 1.2rem; box-shadow: 0 8px 24px rgb(0 0 0 / .1); border-top: 10px solid; }
+.panel.links { border-color: var(--blau); }
+.panel.rechts { border-color: var(--orange); }
+.panel-kopf { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .4rem; }
+.panel .name { font-weight: 900; font-size: 1.25rem; }
+.panel.links .name { color: var(--blau); }
+.panel.rechts .name { color: var(--orange-dunkel); }
+.panel .status { font-weight: 700; color: var(--rot); }
+.panel .frage { font-size: clamp(1.15rem, 2.6vw, 1.45rem); font-weight: 700; min-height: 3.5em; margin: 0 0 .8rem; color: #0f172a; }
+.antworten { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.antworten button {
+  position: relative; min-height: 84px; padding: .5rem .6rem .5rem 2.4rem; border-radius: 18px; cursor: pointer;
+  font: inherit; font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-weight: 800; color: #0f172a;
+  border: 3px solid transparent; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform .08s, background .2s;
+}
+.panel.links .antworten button { background: var(--blau-hell); }
+.panel.rechts .antworten button { background: var(--orange-hell); }
+.antworten button:hover:not(:disabled) { transform: translateY(-2px); }
+.antworten button:active:not(:disabled) { transform: scale(.97); }
+.antworten button kbd { position: absolute; left: .55rem; top: .55rem; font-size: .8rem; }
+.gegenueber .antworten button kbd { display: none; }
+.gegenueber .antworten button { padding-left: .6rem; }
+.antworten button:disabled { cursor: default; opacity: .55; }
+.antworten button.richtig { background: #bbf7d0 !important; border-color: var(--gruen); opacity: 1; }
+.antworten button.falsch { background: #fecaca !important; border-color: var(--rot); opacity: 1; animation: wackeln .4s; }
+@keyframes wackeln { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* ---------- Ende ---------- */
+#ende { text-align: center; background: #fff; border-radius: 28px; padding: 2rem 1.5rem; box-shadow: 0 12px 40px rgb(30 58 138 / .15); }
+.pokal { font-size: 5rem; line-height: 1; animation: jubeln 1s ease-in-out infinite; }
+#sieger { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 900; margin: .5rem 0; }
+#sieger.links { color: var(--blau); }
+#sieger.rechts { color: var(--orange); }
+#statistik { font-size: 1.2rem; color: #475569; }
+.ende-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.25rem; }
+
+#konfetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bildschirm, .figur, .pokal, .meldung-gross > span, .antworten button { animation: none !important; }
+  #zug { transition: none; }
+}
+
+/* Auf Laptops soll das ganze Spielfeld ohne Scrollen sichtbar sein */
+#seil { max-height: 25vh; }
+.panel .frage { min-height: 2.6em; }
+@media (max-height: 760px) { .antworten button { min-height: 64px; } .meldung-gross { min-height: 3rem; } }

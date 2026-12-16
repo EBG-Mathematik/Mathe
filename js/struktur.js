@@ -72,6 +72,16 @@ const STRUKTUR = {
               ordner: "abbrechend-und-periodisch",
               titel: "Abbrechende und periodische Dezimalzahlen",
               text: "Erklärung, Beispiele und Übungen"
+            },
+            {
+              ordner: "groessen-duell",
+              titel: "Spiel: Größen-Duell",
+              text: "Einstieg zu zweit: Wer zieht das Seil auf seine Seite?"
+            },
+            {
+              ordner: "groessen",
+              titel: "Dezimalschreibweise bei Größen",
+              text: "Erklärung, Beispiele und Übungen"
             }
           ]
         }

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Größen-Duell – Klasse 6</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="spiel.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="spiel.js" defer></script>
+</head>
+<body data-pfad="klasse-6/dezimalzahlen/groessen-duell" class="spielseite">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main class="spiel-main">
+    <div id="spiel" class="nebeneinander">
+
+      <!-- Startbildschirm -->
+      <section id="start" class="bildschirm">
+        <h1 class="logo">Größen-<span>Duell</span></h1>
+        <p class="untertitel">Tauziehen für zwei: Wer kennt sich besser mit Euro, Metern und Kilogramm aus?</p>
+
+        <div class="teams">
+          <label class="team links">
+            <span>Team links</span>
+            <input id="name0" value="Blau" maxlength="14" autocomplete="off">
+          </label>
+          <span class="gegen" aria-hidden="true">gegen</span>
+          <label class="team rechts">
+            <span>Team rechts</span>
+            <input id="name1" value="Orange" maxlength="14" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="einstellungen">
+          <div class="einstellung">
+            <span class="einstellung-titel" id="titel-laenge">Seillänge</span>
+            <div class="wahl" role="group" aria-labelledby="titel-laenge" data-wahl="ziel">
+              <button type="button" data-wert="3" aria-pressed="false">Kurz</button>
+              <button type="button" data-wert="5" aria-pressed="true">Mittel</button>
+              <button type="button" data-wert="7" aria-pressed="false">Lang</button>
+            </div>
+          </div>
+          <div class="einstellung">
+            <span class="einstellung-titel" id="titel-sitz">Sitzordnung</span>
+            <div class="wahl" role="group" aria-labelledby="titel-sitz" data-wahl="sitz">
+              <button type="button" data-wert="nebeneinander" aria-pressed="true">Nebeneinander</button>
+              <button type="button" data-wert="gegenueber" aria-pressed="false">Gegenüber (Tablet)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="regeln">
+          <h2>So geht's</h2>
+          <ul>
+            <li>Beide bekommen dieselbe Frage. Wer <strong>zuerst richtig</strong> antwortet, zieht das Seil ein Stück zu sich.</li>
+            <li>Wer <strong>falsch</strong> antwortet, ist für diese Frage raus. Also lieber kurz nachdenken!</li>
+            <li>Wer die Fahne über die eigene Linie zieht, gewinnt.</li>
+            <li>Am Tablet tippt ihr auf die Antworten. Am Laptop drückt Team links <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> und Team rechts <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd>.</li>
+            <li>Die Fragen werden mit der Zeit schwieriger.</li>
+          </ul>
+        </div>
+
+        <button type="button" id="los" class="los-knopf">Los geht's!</button>
+        <p class="hinweis">Zum Nachlesen: <a href="../groessen/index.html">Dezimalschreibweise bei Größen</a></p>
+      </section>
+
+      <!-- Spielfeld -->
+      <section id="arena" class="bildschirm" hidden>
+        <div class="panel links" id="panel0">
+          <div class="panel-kopf"><span class="name"></span><span class="status" aria-live="polite"></span></div>
+          <p class="frage"></p>
+          <div class="antworten"></div>
+        </div>
+
+        <div class="mitte">
+          <div class="anzeige">
+            <span class="punkte links" id="punkte0">0</span>
+            <span id="fragenummer">Frage 1</span>
+            <span class="punkte rechts" id="punkte1">0</span>
+          </div>
+          <svg id="seil" viewBox="0 0 1000 220" role="img" aria-label="Tauziehen: Die Fahne zeigt, wer vorne liegt">
+            <defs>
+              <linearGradient id="wiese" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7ed957"/><stop offset="1" stop-color="#4caf50"/>
+              </linearGradient>
+              <clipPath id="feld"><rect x="0" y="0" width="1000" height="220" rx="14"/></clipPath>
+            </defs>
+            <rect x="0" y="176" width="1000" height="44" rx="14" fill="url(#wiese)"/>
+            <path d="M500 20 V176" class="mittellinie"/>
+            <g class="ziellinie links" id="ziel0"><path d="M0 0 V-48"/><path d="M0 -48 L26 -40 L0 -32 Z"/></g>
+            <g class="ziellinie rechts" id="ziel1"><path d="M0 0 V-48"/><path d="M0 -48 L-26 -40 L0 -32 Z"/></g>
+            <g clip-path="url(#feld)"><g id="zug">
+              <path class="tau" d="M-500 123 H1500"/>
+              <g class="fahne"><path d="M500 126 V158"/><path d="M500 158 L486 176 L514 176 Z"/><circle cx="500" cy="124" r="9"/></g>
+            </g></g>
+            <g class="figur links" id="figur0">
+              <ellipse class="fuss" cx="70" cy="178" rx="18" ry="7"/><ellipse class="fuss" cx="104" cy="178" rx="18" ry="7"/>
+              <ellipse class="koerper" cx="88" cy="140" rx="34" ry="38"/>
+              <circle class="kopf" cx="88" cy="86" r="28"/>
+              <circle class="auge" cx="96" cy="80" r="8"/><circle class="pupille" cx="99" cy="81" r="4"/>
+              <circle class="auge" cx="112" cy="82" r="7"/><circle class="pupille" cx="114" cy="83" r="3.5"/>
+              <path class="mund" d="M98 98 Q106 104 114 97"/>
+              <path class="arm" d="M108 128 L134 122"/>
+            </g>
+            <g class="figur rechts" id="figur1">
+              <ellipse class="fuss" cx="896" cy="178" rx="18" ry="7"/><ellipse class="fuss" cx="930" cy="178" rx="18" ry="7"/>
+              <ellipse class="koerper" cx="912" cy="140" rx="34" ry="38"/>
+              <circle class="kopf" cx="912" cy="86" r="28"/>
+              <circle class="auge" cx="904" cy="80" r="8"/><circle class="pupille" cx="901" cy="81" r="4"/>
+              <circle class="auge" cx="888" cy="82" r="7"/><circle class="pupille" cx="886" cy="83" r="3.5"/>
+              <path class="mund" d="M902 98 Q894 104 886 97"/>
+              <path class="arm" d="M892 128 L866 122"/>
+            </g>
+          </svg>
+          <div id="meldung" class="meldung-gross" aria-live="assertive"></div>
+        </div>
+
+        <div class="panel rechts" id="panel1">
+          <div class="panel-kopf"><span class="name"></span><span class="status" aria-live="polite"></span></div>
+          <p class="frage"></p>
+          <div class="antworten"></div>
+        </div>
+      </section>
+
+      <!-- Ende -->
+      <section id="ende" class="bildschirm" hidden>
+        <div class="pokal" aria-hidden="true">🏆</div>
+        <h2 id="sieger"></h2>
+        <p id="statistik"></p>
+        <div class="ende-knoepfe">
+          <button type="button" id="revanche" class="los-knopf">Revanche!</button>
+          <button type="button" id="zumstart" class="zurueck-knopf">Zum Start</button>
+        </div>
+      </section>
+    </div>
+    <canvas id="konfetti" aria-hidden="true"></canvas>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit das Spiel funktioniert.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

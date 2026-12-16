@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dezimalschreibweise bei Größen – Klasse 6</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-6/dezimalzahlen/groessen">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Dezimalschreibweise bei Größen</h1>
+    <p class="einleitung">Hier lernst du, wie du Geldbeträge, Längen und Gewichte mit Komma schreibst und in andere Einheiten umrechnest.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+      <a class="knopf" href="../groessen-duell/index.html">Spiel: Größen-Duell</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Einheiten und Umrechnungszahlen</h2>
+      <div class="karte">
+        <p>Eine Größe besteht aus einer <strong>Maßzahl</strong> und einer <strong>Einheit</strong>: Bei 3,45 m ist 3,45 die Maßzahl und m die Einheit. Diese Umrechnungen musst du kennen:</p>
+        <div class="tabelle"><table>
+          <tr><th scope="col">Größe</th><th scope="col">Umrechnung</th><th scope="col">Umrechnungszahl</th></tr>
+          <tr><td>Geld</td><td>1 € = 100 ct</td><td>100</td></tr>
+          <tr><td rowspan="4">Länge</td><td>1 km = 1000 m</td><td>1000</td></tr>
+          <tr><td>1 m = 10 dm</td><td>10</td></tr>
+          <tr><td>1 dm = 10 cm</td><td>10</td></tr>
+          <tr><td>1 cm = 10 mm</td><td>10</td></tr>
+          <tr><td rowspan="3">Gewicht (Masse)</td><td>1 t = 1000 kg</td><td>1000</td></tr>
+          <tr><td>1 kg = 1000 g</td><td>1000</td></tr>
+          <tr><td>1 g = 1000 mg</td><td>1000</td></tr>
+        </table></div>
+        <p>Also ist 1 m = 100 cm und 1 m = 1000 mm.</p>
+      </div>
+
+      <h2>Größen in der Stellenwerttafel</h2>
+      <div class="karte">
+        <p>Weil 1 m = 10 dm = 100 cm = 1000 mm ist, passen die kleinen Einheiten genau in die Stellen nach dem Komma:</p>
+        <div class="tabelle"><table class="stellenwerte">
+          <tr><th scope="col">m</th><th scope="col" class="komma">dm<span>Zehntel m</span></th><th scope="col">cm<span>Hundertstel m</span></th><th scope="col">mm<span>Tausendstel m</span></th><th>Länge</th></tr>
+          <tr><td>3</td><td class="komma">4</td><td>5</td><td></td><td>3,45 m = 3 m 45 cm</td></tr>
+          <tr><td>0</td><td class="komma">0</td><td>8</td><td></td><td>0,08 m = 8 cm</td></tr>
+          <tr><td>1</td><td class="komma">2</td><td>0</td><td>5</td><td>1,205 m = 1205 mm</td></tr>
+        </table></div>
+        <p>Bei Gewichten ist es genauso, nur mit Tausendstel: 1 g ist ein Tausendstel kg.</p>
+        <div class="tabelle"><table class="stellenwerte">
+          <tr><th scope="col">kg</th><th scope="col" class="komma">100 g<span>Zehntel kg</span></th><th scope="col">10 g<span>Hundertstel kg</span></th><th scope="col">1 g<span>Tausendstel kg</span></th><th>Gewicht</th></tr>
+          <tr><td>2</td><td class="komma">3</td><td>5</td><td>0</td><td>2,35 kg = 2 kg 350 g</td></tr>
+          <tr><td>2</td><td class="komma">0</td><td>5</td><td>0</td><td>2,05 kg = 2 kg 50 g</td></tr>
+          <tr><td>0</td><td class="komma">0</td><td>0</td><td>8</td><td>0,008 kg = 8 g</td></tr>
+        </table></div>
+        <p>Beim Geld sind die Cent die Hundertstel Euro: 3,45 € = 3 € 45 ct. Geldbeträge schreibt man immer mit zwei Stellen nach dem Komma: 3,50 € statt 3,5 €.</p>
+      </div>
+
+      <h2>Umrechnen: Das Komma verschieben</h2>
+      <div class="karte">
+        <ul>
+          <li>In eine <strong>kleinere</strong> Einheit: Die Maßzahl wird <strong>größer</strong>. Verschiebe das Komma <strong>nach rechts</strong>.</li>
+          <li>In eine <strong>größere</strong> Einheit: Die Maßzahl wird <strong>kleiner</strong>. Verschiebe das Komma <strong>nach links</strong>.</li>
+          <li>Du verschiebst um so viele Stellen, wie die Umrechnungszahl <strong>Nullen</strong> hat. Fehlen Stellen, hängst du Nullen an.</li>
+        </ul>
+        <div class="tabelle"><table>
+          <tr><th scope="col">Aufgabe</th><th scope="col">Umrechnungszahl</th><th scope="col">Komma</th><th scope="col">Ergebnis</th></tr>
+          <tr><td>3,45 m in cm</td><td>100</td><td>2 Stellen nach rechts</td><td><strong>345 cm</strong></td></tr>
+          <tr><td>2,5 kg in g</td><td>1000</td><td>3 Stellen nach rechts</td><td><strong>2500 g</strong></td></tr>
+          <tr><td>75 cm in m</td><td>100</td><td>2 Stellen nach links</td><td><strong>0,75 m</strong></td></tr>
+          <tr><td>8 g in kg</td><td>1000</td><td>3 Stellen nach links</td><td><strong>0,008 kg</strong></td></tr>
+        </table></div>
+      </div>
+
+      <h2>Achtung bei der Zeit</h2>
+      <div class="karte">
+        <p>Bei der Zeit ist die Umrechnungszahl nicht 10, 100 oder 1000: <strong>1 h = 60 min</strong>. Du kannst das Komma hier nicht einfach verschieben.</p>
+        <p class="gleichung">0,5 h <span>=</span> eine halbe Stunde <span>=</span> 30 min</p>
+        <p class="gleichung">1,5 h <span>=</span> 1 h 30 min <span>=</span> 90 min</p>
+        <p class="gleichung">0,25 h <span>=</span> eine Viertelstunde <span>=</span> 15 min</p>
+      </div>
+
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li>Die Stellen nach dem Komma gehören zu den <strong>kleineren Einheiten</strong>: 3,45 m = 3 m 4 dm 5 cm.</li>
+          <li>In die kleinere Einheit → Komma nach <strong>rechts</strong>. In die größere Einheit → Komma nach <strong>links</strong>.</li>
+          <li>Umrechnungszahl 10 → 1 Stelle, 100 → 2 Stellen, 1000 → 3 Stellen.</li>
+          <li>Bei Tausendsteln brauchst du drei Stellen nach dem Komma: 2 kg 50 g = 2,050 kg = 2,05 kg.</li>
+          <li>Bei der Zeit gilt 1 h = 60 min. Dort funktioniert das Kommaverschieben <strong>nicht</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Geld</h3>
+          <p>Schreibe 4 € 7 ct mit Komma.</p>
+          <p>7 ct sind 7 Hundertstel Euro, also 0,07 €.</p>
+          <p class="gleichung">4 € 7 ct <span>=</span> 4,07 €</p>
+        </div>
+        <div class="karte">
+          <h3>Länge</h3>
+          <p>Rechne 2,8 km in m um. 1 km = 1000 m, also 3 Stellen nach rechts:</p>
+          <p class="gleichung">2,8 km <span>=</span> 2,800 km <span>=</span> 2800 m</p>
+        </div>
+        <div class="karte">
+          <h3>Gewicht</h3>
+          <p>Rechne 450 g in kg um. 1 kg = 1000 g, also 3 Stellen nach links:</p>
+          <p class="gleichung">450 g <span>=</span> 0,450 kg <span>=</span> 0,45 kg</p>
+        </div>
+        <div class="karte">
+          <h3>Vergleichen</h3>
+          <p>Was ist schwerer: 0,6 kg oder 580 g? Rechne in dieselbe Einheit um:</p>
+          <p class="gleichung">0,6 kg <span>=</span> 600 g <span>&gt;</span> 580 g</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Die Null nicht vergessen</h3>
+          <p class="gleichung">3 € 5 ct <span>≠</span> 3,5 €</p>
+          <p>3,5 € = 3,50 € = 3 € 50 ct. Richtig ist 3 € 5 ct = 3,05 €.</p>
+        </div>
+        <div class="karte">
+          <h3>Tausendstel bei kg und km</h3>
+          <p class="gleichung">2 kg 50 g <span>≠</span> 2,50 kg</p>
+          <p>50 g sind 50 <strong>Tausendstel</strong> kg. Also 2 kg 50 g = 2,050 kg = 2,05 kg.</p>
+        </div>
+        <div class="karte">
+          <h3>Zeit ist anders</h3>
+          <p class="gleichung">1,5 h <span>≠</span> 1 h 50 min</p>
+          <p>Eine Stunde hat 60 Minuten. Die Hälfte davon sind 30 Minuten: 1,5 h = 1 h 30 min.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Dezimalzahlen schreibst du mit Komma.</p>
+      <div class="karte">
+        <h3>Übung 1: Mit Komma schreiben</h3>
+        <div id="mitkomma"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: In die kleinere Einheit</h3>
+        <div id="kleiner"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: In die größere Einheit</h3>
+        <div id="groesser"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Größen vergleichen</h3>
+        <div id="vergleichen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: Zwei Einheiten</h3>
+        <div id="zerlegen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 6: Achtung, Zeit!</h3>
+        <div id="zeit"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>
