@@ -121,8 +121,16 @@ const stufe = () => (spiel.nr <= 4 ? 1 : spiel.nr <= 10 ? 2 : 3);
 
 function zeigeBildschirm(name) {
   for (const b of ["start", "arena", "ende"]) $(b).hidden = b !== name;
-  if (name === "arena") document.getElementById("spiel").scrollIntoView({ behavior: "smooth", block: "start" });
+  window.scrollTo(0, 0);
+  if (name === "arena") hoeheAnpassen();
 }
+
+// Das Spielfeld soll genau bis zum unteren Bildschirmrand reichen (Platz über dem Spielfeld abziehen).
+function hoeheAnpassen() {
+  const oben = $("arena").getBoundingClientRect().top + window.scrollY;
+  document.documentElement.style.setProperty("--arena-oben", `${Math.round(oben)}px`);
+}
+window.addEventListener("resize", () => { if (!$("arena").hidden) hoeheAnpassen(); });
 
 // Wahlknöpfe auf der Startseite
 document.querySelectorAll(".wahl").forEach((gruppe) => {
@@ -184,7 +192,9 @@ function neueFrage() {
     panel.querySelector(".status").textContent = "";
     panel.querySelector(".antworten").replaceChildren(...spiel.reihenfolge[s].map((o, i) => {
       const knopf = el("button", { type: "button" }, el("kbd", {}, TASTEN[s][i].toUpperCase()), o.text);
-      knopf.addEventListener("click", () => antworten(s, i));
+      // Schon beim Berühren reagieren: Tippen zwei Kinder gleichzeitig, verschluckt Safari sonst Klicks.
+      knopf.addEventListener("pointerdown", (ev) => { ev.preventDefault(); antworten(s, i); });
+      knopf.addEventListener("click", (ev) => { if (ev.detail === 0) antworten(s, i); });   // Tastatur (Enter)
       return knopf;
     }));
   });

@@ -5,7 +5,7 @@
   --gruen: #16a34a; --rot: #dc2626;
   background: linear-gradient(180deg, #bfe3ff 0%, #e8f5ff 55%, #fff7e6 100%) fixed;
 }
-.spiel-main { max-width: 76rem; padding-bottom: 2rem; }
+.spiel-main { max-width: 76rem; padding-top: .75rem; padding-bottom: 2rem; }
 .bildschirm { animation: einblenden .35s ease-out; }
 @keyframes einblenden { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
@@ -59,7 +59,7 @@ kbd {
   box-shadow: 0 6px 0 #9d174d, 0 12px 24px rgb(236 72 153 / .35);
   transition: transform .1s, box-shadow .1s;
 }
-.los-knopf:hover { transform: translateY(-2px) scale(1.03); }
+@media (hover: hover) { .los-knopf:hover { transform: translateY(-2px) scale(1.03); } }
 .los-knopf:active { transform: translateY(4px); box-shadow: 0 2px 0 #9d174d; }
 .zurueck-knopf {
   font: inherit; font-size: 1.2rem; font-weight: 700; padding: .7rem 1.6rem; border-radius: 999px; cursor: pointer;
@@ -137,7 +137,7 @@ kbd {
 }
 .panel.links .antworten button { background: var(--blau-hell); }
 .panel.rechts .antworten button { background: var(--orange-hell); }
-.antworten button:hover:not(:disabled) { transform: translateY(-2px); }
+@media (hover: hover) { .antworten button:hover:not(:disabled) { transform: translateY(-2px); } }
 .antworten button:active:not(:disabled) { transform: scale(.97); }
 .antworten button kbd { position: absolute; left: .55rem; top: .55rem; font-size: .8rem; }
 .gegenueber .antworten button kbd { display: none; }
@@ -163,7 +163,38 @@ kbd {
   #zug { transition: none; }
 }
 
-/* Auf Laptops soll das ganze Spielfeld ohne Scrollen sichtbar sein */
-#seil { max-height: 25vh; }
+/* ---------- Anzeigezeile: Punkte, Fragenummer und Meldung ---------- */
+.anzeige { min-height: 3.4rem; gap: .5rem; }
+.anzeige-mitte { flex: 1; display: flex; justify-content: center; align-items: center; min-width: 0; }
+.anzeige-mitte #fragenummer:has(+ .meldung-gross:not(:empty)) { display: none; }
+.meldung-gross { min-height: 0; margin: 0; font-size: clamp(1rem, 2.2vw, 1.4rem); }
+.meldung-gross:empty { display: none; }
+.meldung-gross > span { padding: .3rem 1rem; }
+.meldung-gross .zaehler { font-size: 2.2rem; line-height: 1; padding: .1rem 1.2rem; }
+
+/* ---------- Tablet und Laptop: Spielfeld füllt genau den Bildschirm ---------- */
+#arena { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#seil { max-height: 24vh; }
 .panel .frage { min-height: 2.6em; }
-@media (max-height: 760px) { .antworten button { min-height: 64px; } .meldung-gross { min-height: 3rem; } }
+@media (min-width: 44.01rem) {
+  .nebeneinander #arena {
+    height: calc(100vh - var(--arena-oben, 0px)); height: calc(100dvh - var(--arena-oben, 0px));
+    box-sizing: border-box; padding: 0 0 .75rem;
+    grid-template-rows: auto minmax(0, 1fr); gap: .6rem 1rem;
+  }
+  .nebeneinander .panel { display: flex; flex-direction: column; min-height: 0; padding: .7rem .9rem .9rem; border-top-width: 8px; }
+  .nebeneinander .panel .frage { min-height: 2.5em; margin-bottom: .6rem; }
+  .nebeneinander .antworten { flex: 1; min-height: 0; max-height: 24rem; grid-auto-rows: 1fr; }
+  .nebeneinander .antworten button { min-height: 0; }
+}
+@media (min-width: 44.01rem) and (max-height: 700px) {
+  #seil { max-height: 21vh; }
+  .nebeneinander .panel .frage { font-size: 1.1rem; min-height: 2.4em; }
+}
+
+/* iPad hochkant nebeneinander: schmale Spalten, Antworten untereinander */
+.antworten button { white-space: nowrap; }
+@media (min-width: 44.01rem) and (orientation: portrait) {
+  .nebeneinander .antworten { grid-template-columns: 1fr; max-height: none; }
+  .nebeneinander .antworten button { padding-left: 2.6rem; }
+}
