@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dezimalzahlen vergleichen und runden – Klasse 6</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-6/dezimalzahlen/vergleichen-und-runden">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Dezimalzahlen vergleichen und runden</h1>
+    <p class="einleitung">Hier lernst du, welche von zwei Dezimalzahlen größer ist, wie du Dezimalzahlen ordnest und wie du sie rundest.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Dezimalzahlen vergleichen</h2>
+      <div class="karte">
+        <p>Welche Zahl ist größer: <strong>3,47</strong> oder <strong>3,5</strong>? Schreibe beide Zahlen untereinander in die Stellenwerttafel. Bei 3,5 fehlt eine Hundertstelstelle. Dort kannst du eine <strong>Null anhängen</strong>, denn 3,5 = 3,50.</p>
+        <div class="tabelle"><table class="stellenwerte">
+          <tr><th scope="col">E<span>Einer</span></th><th scope="col" class="komma">z<span>Zehntel</span></th><th scope="col">h<span>Hundertstel</span></th><th>Zahl</th></tr>
+          <tr><td>3</td><td class="komma">4</td><td>7</td><td>3,47</td></tr>
+          <tr><td>3</td><td class="komma"><strong>5</strong></td><td>0</td><td>3,50</td></tr>
+        </table></div>
+        <p>Vergleiche jetzt <strong>Stelle für Stelle von links</strong>:</p>
+        <ul>
+          <li>Einer: 3 und 3 sind gleich.</li>
+          <li>Zehntel: 4 und 5 sind verschieden. 4 ist kleiner als 5.</li>
+        </ul>
+        <p>Die erste Stelle, an der sich die Zahlen unterscheiden, entscheidet. Also gilt:</p>
+        <p class="gleichung">3,47 <span>&lt;</span> 3,5</p>
+        <p>Die Hundertstel musst du gar nicht mehr anschauen.</p>
+      </div>
+
+      <h2>Auf dem Zahlenstrahl</h2>
+      <div class="karte">
+        <p>Auf dem Zahlenstrahl liegt die <strong>größere Zahl weiter rechts</strong>. Zwischen 2,3 und 2,4 liegen die Hundertstel 2,31, 2,32 und so weiter.</p>
+        <div class="strahl"><svg viewBox="0 0 700 115" role="img" aria-label="Zahlenstrahl von 2,3 bis 2,4 in Hundertsteln, Pfeile auf 2,34 und 2,37"><path class="achse" d="M20 70 H686 M676 64 L688 70 L676 76"/><path class="strich-ganz" d="M30 56 V84"/><text x="30" y="108">2,3</text><path class="strich-teil" d="M92 61 V79"/><path class="strich-teil" d="M154 61 V79"/><path class="strich-teil" d="M216 61 V79"/><path class="strich-teil" d="M278 61 V79"/><path class="strich-teil" d="M340 61 V79"/><path class="strich-teil" d="M402 61 V79"/><path class="strich-teil" d="M464 61 V79"/><path class="strich-teil" d="M526 61 V79"/><path class="strich-teil" d="M588 61 V79"/><path class="strich-ganz" d="M650 56 V84"/><text x="650" y="108">2,4</text><g class="pfeil"><path d="M278 24 V54 M272 45 L278 56 L284 45"/><text x="278" y="18">2,34</text></g><g class="pfeil"><path d="M464 24 V54 M458 45 L464 56 L470 45"/><text x="464" y="18">2,37</text></g></svg></div>
+        <p>2,34 liegt links von 2,37. Also gilt 2,34 &lt; 2,37.</p>
+      </div>
+
+      <h2>Dezimalzahlen runden</h2>
+      <div class="karte">
+        <p>Beim Runden ersetzt du eine Zahl durch eine Zahl mit weniger Stellen, die ganz in der Nähe liegt. So gehst du vor:</p>
+        <ol>
+          <li>Suche die <strong>Rundungsstelle</strong>, zum Beispiel die Zehntel.</li>
+          <li>Schau auf die <strong>Ziffer direkt rechts daneben</strong>.</li>
+          <li>Ist sie <strong>0, 1, 2, 3 oder 4</strong>, wird <strong>abgerundet</strong>: Die Rundungsstelle bleibt, wie sie ist.</li>
+          <li>Ist sie <strong>5, 6, 7, 8 oder 9</strong>, wird <strong>aufgerundet</strong>: Die Rundungsstelle wird um 1 größer.</li>
+          <li>Alle Stellen rechts von der Rundungsstelle fallen weg.</li>
+        </ol>
+        <p>Für „ungefähr gleich“ schreibt man das Zeichen <strong>≈</strong>.</p>
+        <div class="tabelle"><table>
+          <tr><th scope="col">Zahl</th><th scope="col">gerundet auf</th><th scope="col">Ziffer rechts daneben</th><th scope="col">Ergebnis</th></tr>
+          <tr><td>3,476</td><td>Ganze</td><td>4 → abrunden</td><td><strong>3</strong></td></tr>
+          <tr><td>3,476</td><td>Zehntel</td><td>7 → aufrunden</td><td><strong>3,5</strong></td></tr>
+          <tr><td>3,476</td><td>Hundertstel</td><td>6 → aufrunden</td><td><strong>3,48</strong></td></tr>
+        </table></div>
+      </div>
+
+      <h2>Runden auf dem Zahlenstrahl</h2>
+      <div class="karte">
+        <p>Runden heißt: Welche Zahl mit weniger Stellen liegt am nächsten? 3,47 liegt näher an 3,5 als an 3,4. Genau in der Mitte liegt 3,45. Ab der Mitte wird aufgerundet.</p>
+        <div class="strahl"><svg viewBox="0 0 700 115" role="img" aria-label="Zahlenstrahl von 3,4 bis 3,5 mit der Mitte 3,45, Pfeil auf 3,47"><path class="achse" d="M20 70 H686 M676 64 L688 70 L676 76"/><path class="strich-ganz" d="M30 56 V84"/><text x="30" y="108">3,4</text><path class="strich-teil" d="M92 61 V79"/><path class="strich-teil" d="M154 61 V79"/><path class="strich-teil" d="M216 61 V79"/><path class="strich-teil" d="M278 61 V79"/><path class="strich-ganz" d="M340 56 V84"/><text x="340" y="108">3,45</text><path class="strich-teil" d="M402 61 V79"/><path class="strich-teil" d="M464 61 V79"/><path class="strich-teil" d="M526 61 V79"/><path class="strich-teil" d="M588 61 V79"/><path class="strich-ganz" d="M650 56 V84"/><text x="650" y="108">3,5</text><g class="pfeil"><path d="M464 24 V54 M458 45 L464 56 L470 45"/><text x="464" y="18">3,47</text></g></svg></div>
+        <p class="gleichung">3,47 <span>≈</span> 3,5</p>
+      </div>
+
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li><strong>Vergleichen:</strong> Zuerst die Ganzen vor dem Komma, dann Stelle für Stelle von links: Zehntel, Hundertstel, Tausendstel.</li>
+          <li>Hänge <strong>Nullen an</strong>, bis beide Zahlen gleich viele Nachkommastellen haben: 0,7 = 0,70.</li>
+          <li><strong>Runden:</strong> Entscheidend ist nur die Ziffer direkt rechts von der Rundungsstelle. Bei 0 bis 4 abrunden, bei 5 bis 9 aufrunden.</li>
+          <li>Beim Runden auf Zehntel steht am Ende genau <strong>eine</strong> Nachkommastelle, auf Hundertstel genau <strong>zwei</strong>. Eine Null am Ende bleibt dann stehen: 2,96 ≈ 3,0.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Verschieden lange Zahlen</h3>
+          <p>Vergleiche 0,8 und 0,75.</p>
+          <p>Null anhängen: 0,80 und 0,75. Bei den Zehnteln steht 8 und 7.</p>
+          <p class="gleichung">0,8 <span>&gt;</span> 0,75</p>
+        </div>
+        <div class="karte">
+          <h3>Verschiedene Ganze</h3>
+          <p>Vergleiche 4,1 und 3,98.</p>
+          <p>Vor dem Komma stehen 4 und 3. Das entscheidet schon.</p>
+          <p class="gleichung">4,1 <span>&gt;</span> 3,98</p>
+        </div>
+        <div class="karte">
+          <h3>Ordnen</h3>
+          <p>Ordne 1,3; 1,25; 1,305 und 1,03 der Größe nach.</p>
+          <p>Mit drei Nachkommastellen: 1,300; 1,250; 1,305; 1,030.</p>
+          <p class="gleichung">1,03 <span>&lt;</span> 1,25 <span>&lt;</span> 1,3 <span>&lt;</span> 1,305</p>
+        </div>
+        <div class="karte">
+          <h3>Runden mit Übertrag</h3>
+          <p>Runde 5,97 auf Zehntel.</p>
+          <p>Rechts von der Zehntelstelle steht 7, also aufrunden. Aus 9 Zehnteln werden 10 Zehntel, das ist ein Einer mehr.</p>
+          <p class="gleichung">5,97 <span>≈</span> 6,0</p>
+        </div>
+        <div class="karte">
+          <h3>Im Alltag: Preise</h3>
+          <p>Ein Liter Benzin kostet 1,789 €. Auf Cent gerundet sind das Hundertstel:</p>
+          <p class="gleichung">1,789 € <span>≈</span> 1,79 €</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Mehr Ziffern heißt nicht größer</h3>
+          <p class="gleichung">0,25 <span>&lt;</span> 0,3</p>
+          <p>Hier gilt nicht „25 ist größer als 3“. Hänge eine Null an: 0,25 und 0,30. Jetzt siehst du es.</p>
+        </div>
+        <div class="karte">
+          <h3>Nullen nach dem Komma zählen</h3>
+          <p class="gleichung">3,05 <span>&lt;</span> 3,5</p>
+          <p>3,05 hat 0 Zehntel, 3,5 hat 5 Zehntel. Eine Null <strong>direkt nach dem Komma</strong> darfst du nicht weglassen. Eine Null <strong>am Ende</strong> schon: 3,50 = 3,5.</p>
+        </div>
+        <div class="karte">
+          <h3>Nicht schrittweise runden</h3>
+          <p>Runde 2,449 auf Zehntel.</p>
+          <p>Falsch: 2,449 → 2,45 → 2,5. Richtig: Rechts von der Zehntelstelle steht 4, also abrunden.</p>
+          <p class="gleichung">2,449 <span>≈</span> 2,4</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Dezimalzahlen schreibst du mit Komma.</p>
+      <div class="karte">
+        <h3>Übung 1: Zeichen einsetzen</h3>
+        <div id="zeichen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Der Größe nach ordnen</h3>
+        <div id="ordnen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Eine Zahl dazwischen</h3>
+        <div id="dazwischen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Runden</h3>
+        <div id="runden"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: Welche Zahlen werden so gerundet?</h3>
+        <div id="welche"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 6: Im Alltag</h3>
+        <div id="alltag"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

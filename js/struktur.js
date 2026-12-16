@@ -62,6 +62,11 @@ const STRUKTUR = {
               ordner: "dezimalschreibweise",
               titel: "Dezimalschreibweise",
               text: "Erklärung, Beispiele und Übungen"
+            },
+            {
+              ordner: "vergleichen-und-runden",
+              titel: "Dezimalzahlen vergleichen und runden",
+              text: "Erklärung, Beispiele und Übungen"
             }
           ]
         }
