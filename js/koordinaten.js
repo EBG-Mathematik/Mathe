@@ -134,29 +134,37 @@ const EINHEIT = 40;
 // Zahl mit Komma und echtem Minus, höchstens drei Nachkommastellen, z. B. "−1,5"
 const zahlKurz = (v) => String(+v.toFixed(3)).replace(".", ",").replace("-", "−");
 
-/* Koordinatensystem von −max bis max. Liefert Funktionen zum Zeichnen. */
+/* Koordinatensystem von −max bis max. Liefert Funktionen zum Zeichnen.
+   verschieben(my) zeigt in y-Richtung den Ausschnitt von my − max bis my + max (x bleibt von −max bis max). */
 function koordinatensystem(max = 6, beschreibung = "Koordinatensystem") {
   const mitte = (max + 0.6) * EINHEIT, breite = 2 * mitte;
+  let my = 0;
   const X = (x) => +(mitte + x * EINHEIT).toFixed(2);
-  const Y = (y) => +(mitte - y * EINHEIT).toFixed(2);
+  const Y = (y) => +(mitte - (y - my) * EINHEIT).toFixed(2);
   const bild = svg("svg", { viewBox: `0 0 ${breite} ${breite}`, class: "koordinaten", role: "img", "aria-label": beschreibung });
-  for (let i = -max; i <= max; i++) {
-    bild.append(
-      svg("path", { class: "gitter", d: `M${X(i)} ${Y(max)} V${Y(-max)}` }),
-      svg("path", { class: "gitter", d: `M${X(-max)} ${Y(i)} H${X(max)}` }));
+  const hintergrund = svg("g", {});
+  bild.append(hintergrund);
+  const zahl = (i) => String(i).replace("-", "−");
+  function hintergrundZeichnen() {
+    hintergrund.replaceChildren();
+    const unten = my - max, oben = my + max, xAchse = Math.abs(my) <= max + 1e-9;
+    for (let i = -max; i <= max; i++) hintergrund.append(svg("path", { class: "gitter", d: `M${X(i)} ${Y(oben)} V${Y(unten)}` }));
+    for (let i = Math.ceil(unten - 1e-9); i <= oben + 1e-9; i++) hintergrund.append(svg("path", { class: "gitter", d: `M${X(-max)} ${Y(i)} H${X(max)}` }));
+    hintergrund.append(
+      svg("path", { class: "achse", d: `M${X(0)} ${Y(unten)} V3 m-6 9 l6 -9 l6 9` }),
+      svg("text", { x: X(0) + 16, y: 14, class: "achsenname" }, "y"));
+    if (xAchse) hintergrund.append(
+      svg("path", { class: "achse", d: `M${X(-max)} ${Y(0)} H${breite - 3} m-9 -6 l9 6 l-9 6` }),
+      svg("text", { x: breite - 10, y: Y(0) - 12, class: "achsenname" }, "x"),
+      svg("text", { x: X(0) - 9, y: Y(0) + 18, class: "zahl-y" }, "0"));
+    // Liegt die x-Achse außerhalb, stehen ihre Zahlen am unteren Rand.
+    const zahlenY = xAchse ? Y(0) + 18 : Y(unten) + 18;
+    for (let i = -max; i <= max; i++) if (i !== 0) hintergrund.append(svg("text", { x: X(i), y: zahlenY }, zahl(i)));
+    for (let i = Math.ceil(unten - 1e-9); i <= oben + 1e-9; i++) {
+      if (i !== 0) hintergrund.append(svg("text", { x: X(0) - 9, y: Y(i) + 5, class: "zahl-y" }, zahl(i)));
+    }
   }
-  bild.append(
-    svg("path", { class: "achse", d: `M${X(-max)} ${Y(0)} H${breite - 3} m-9 -6 l9 6 l-9 6` }),
-    svg("path", { class: "achse", d: `M${X(0)} ${Y(-max)} V3 m-6 9 l6 -9 l6 9` }),
-    svg("text", { x: breite - 10, y: Y(0) - 12, class: "achsenname" }, "x"),
-    svg("text", { x: X(0) + 16, y: 14, class: "achsenname" }, "y"));
-  for (let i = -max; i <= max; i++) {
-    if (i === 0) continue;
-    bild.append(
-      svg("text", { x: X(i), y: Y(0) + 18 }, String(i).replace("-", "−")),
-      svg("text", { x: X(0) - 9, y: Y(i) + 5, class: "zahl-y" }, String(i).replace("-", "−")));
-  }
-  bild.append(svg("text", { x: X(0) - 9, y: Y(0) + 18, class: "zahl-y" }, "0"));
+  hintergrundZeichnen();
   // Alles, was gezeichnet wird, endet am Rand des Koordinatensystems.
   const clipId = "rand" + Math.random().toString(36).slice(2, 9);
   const rand = (max + 0.45) * EINHEIT;
@@ -171,7 +179,7 @@ function koordinatensystem(max = 6, beschreibung = "Koordinatensystem") {
     const r = max + 0.4;
     let xs = [-r, r];
     if (m !== 0) {
-      const a = (-r - b) / m, c = (r - b) / m;
+      const a = (my - r - b) / m, c = (my + r - b) / m;
       xs = [Math.max(-r, Math.min(a, c)), Math.min(r, Math.max(a, c))];
     }
     const [x1, x2] = xs;
@@ -208,16 +216,16 @@ function koordinatensystem(max = 6, beschreibung = "Koordinatensystem") {
     let pfad = "", vorher = false, marke = null;
     for (let i = 0; i <= 400; i++) {
       const x = -r + (2 * r * i) / 400, y = f(x);
-      const drin = Math.abs(y) <= r;
+      const drin = Math.abs(y - my) <= r;
       if (drin) pfad += `${vorher ? " L" : " M"}${X(x)} ${Y(y)}`;
       // Beschriftung am rechten Ast, etwas unterhalb des Randes
-      if (x >= d && Math.abs(y) <= r - 1.4 && x <= max - 0.6) marke = [x, y];
+      if (x >= d && Math.abs(y - my) <= r - 1.4 && x <= max - 0.6) marke = [x, y];
       vorher = drin;
     }
     const g = svg("g", { class: "gerade " + klasse }, svg("path", { d: pfad.trim() }));
     if (name) {
       // Am Scheitelpunkt (unterhalb bei nach oben geöffnet), sonst am rechten Ast
-      if (Math.abs(d) <= max && Math.abs(e) <= max - 0.8) g.append(svg("text", { x: X(d + 0.4), y: Y(e) + (a > 0 ? 26 : -12) }, name));
+      if (Math.abs(d) <= max && Math.abs(e - my) <= max - 0.8) g.append(svg("text", { x: X(d + 0.4), y: Y(e) + (a > 0 ? 26 : -12) }, name));
       else if (marke) g.append(svg("text", { x: X(marke[0] + 0.45), y: Y(marke[1]) + 6 }, name));
     }
     return dazu(g);
@@ -229,24 +237,28 @@ function koordinatensystem(max = 6, beschreibung = "Koordinatensystem") {
     let pfad = "", vorher = null;
     for (let i = 0; i <= 800; i++) {
       const x = -r + (2 * r * i) / 800, y = f(x);
-      const drin = Number.isFinite(y) && Math.abs(y) <= r + 2;
+      const drin = Number.isFinite(y) && Math.abs(y - my) <= r + 2;
       const sprung = vorher && drin && Math.abs(y - vorher[1]) > r;
-      if (drin) pfad += `${vorher && !sprung ? " L" : " M"}${X(x)} ${Y(Math.max(-r - 2, Math.min(r + 2, y)))}`;
+      if (drin) pfad += `${vorher && !sprung ? " L" : " M"}${X(x)} ${Y(Math.max(my - r - 2, Math.min(my + r + 2, y)))}`;
       vorher = drin ? [x, y] : null;
     }
     const g = svg("g", { class: "gerade kurve " + klasse }, svg("path", { d: pfad.trim() }));
     if (name) {
       // Ab der gewünschten Stelle abwechselnd links und rechts suchen, bis die Kurve gut im Bild ist
       const start = nameX ?? max - 0.5;
-      const passt = (v) => Math.abs(v) > 0.1 && v > -max + 0.2 && v < max - 0.2 && Number.isFinite(f(v)) && Math.abs(f(v)) <= max - 0.3;
+      const passt = (v) => Math.abs(v) > 0.1 && v > -max + 0.2 && v < max - 0.2 && Number.isFinite(f(v)) && Math.abs(f(v) - my) <= max - 0.3;
       let x = start;
       for (let s = 0; s <= 2 * max && !passt(x); s += 0.05) x = passt(start - s) ? start - s : start + s;
       const y = f(x);
-      if (Number.isFinite(y) && Math.abs(y) <= max) g.append(svg("text", { x: X(x + 0.3), y: Y(y) + (y >= 0 ? -10 : 22) }, name));
+      if (Number.isFinite(y) && Math.abs(y - my) <= max) g.append(svg("text", { x: X(x + 0.3), y: Y(y) + (y >= 0 ? -10 : 22) }, name));
     }
     return dazu(g);
   }
-  return { bild, X, Y, max, gerade, parabel, kurve, punkt, dreieck, leeren() { ebene.replaceChildren(); }, ebene };
+  return {
+    bild, X, Y, max, gerade, parabel, kurve, punkt, dreieck, leeren() { ebene.replaceChildren(); }, ebene,
+    get my() { return my; },
+    verschieben(neu) { if (neu !== my) { my = neu; hintergrundZeichnen(); } }
+  };
 }
 
 /* Koordinatensystem, in dem man eine Gerade durch zwei Punkte zeichnet.
@@ -738,13 +750,14 @@ const polyAbl = (p) => polyKurz(p.slice(1).map((c, i) => ratMal(c, rat(i + 1))))
    punkte: [[x, y, Name]], hindernisse: [[x, y]] (z. B. Punkte auf Kurven). Zahlen an den Achsen werden immer gemieden. */
 function namenFrei(k, punkte, hindernisse) {
   const alle = hindernisse.filter(([u, v]) => Number.isFinite(u) && Number.isFinite(v));
-  for (let i = -k.max; i <= k.max; i++) alle.push([-0.3, i], [i, -0.4]);
+  const my = k.my || 0;
+  for (let i = -k.max; i <= k.max; i++) alle.push([-0.3, my + i], [i, -0.4]);
   punkte.forEach(([x, y, name]) => {
     if (!name) return;
     let best = null;
     for (let w = 0; w < 8; w++) {
       const px = x + 0.5 * Math.cos((w * Math.PI) / 4), py = y + 0.5 * Math.sin((w * Math.PI) / 4);
-      if (Math.abs(px) > k.max || Math.abs(py) > k.max) continue;
+      if (Math.abs(px) > k.max || Math.abs(py - my) > k.max) continue;
       const abstand = Math.min(...alle.map(([u, v]) => Math.hypot(u - px, v - py)));
       if (!best || abstand > best.abstand + 1e-6) best = { px, py, abstand };
     }
@@ -818,7 +831,7 @@ function griffe(k, anzahl, ziehen) {
   });
   return {
     setzen(i, x, y) {
-      const sichtbar = Math.abs(x) <= k.max + 0.4 && Math.abs(y) <= k.max + 0.4;
+      const sichtbar = Math.abs(x) <= k.max + 0.4 && Math.abs(y - (k.my || 0)) <= k.max + 0.4;
       liste[i].style.display = sichtbar ? "" : "none";
       liste[i].setAttribute("cx", k.X(x));
       liste[i].setAttribute("cy", k.Y(y));

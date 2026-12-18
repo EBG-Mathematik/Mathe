@@ -12,7 +12,7 @@ const STRICH = "′";
 
 // Abbrechende Dezimalzahl genau als Text, z. B. 12,006001 (sonst als Bruch)
 function dezimal(r) {
-  for (let k = 0; k <= 9; k++) {
+  for (let k = 0; k <= 12; k++) {
     if (10 ** k % r.n) continue;
     const t = String(Math.abs(r.z * (10 ** k / r.n))).padStart(k + 1, "0");
     const ganz = t.slice(0, t.length - k), rest = t.slice(t.length - k).replace(/0+$/, "");
@@ -46,28 +46,31 @@ const ganz = (v) => Math.abs(v - Math.round(v)) < 1e-9;
 const zk = (r) => (r.z < 0 ? `(${dezimal(r)})` : dezimal(r));
 const nowrap = (text) => el("span", { class: "nowrap" }, text);
 
-/* Von der Sekante zur Tangente: P(x₀ | f(x₀)) und Q(x₀ + h | f(x₀ + h)), h wird immer kleiner. */
+/* Von der Sekante zur Tangente: P(x₀ | f(x₀)) und Q(x₀ + h | f(x₀ + h)), h wird immer kleiner, aber nie 0.
+   Der Ausschnitt folgt P nach oben, sodass P und Q(x₀ + 1 | f(x₀ + 1)) immer im Bild sind. */
 (function naehernLabor() {
   const ort = document.getElementById("labor-naehern");
   if (!ort) return;
   const p = polyLesen("x^2"), f = (x) => polyWert(p, x), abl = polyAbl(p);
-  const H = [[-1, 1], [-1, 2], [-1, 10], [-1, 100], [-1, 1000], [1, 1000], [1, 100], [1, 10], [1, 2], [1, 1]].map(([z, n]) => rat(z, n));
+  const X0 = 5, MAX = 6;
+  // von klein nach groß, damit der Regler wie ein Zahlenstrahl aussieht: ganz rechts h = 1
+  const H = [100000, 10000, 1000, 100, 10, 2, 1].map((n) => rat(1, n));
   let a = 1, hi = H.length - 1, werte = new Map();
-  const k = koordinatensystem(5, "Graph von f(x) = x² mit einer Sekante durch P und Q. Wird h kleiner, rückt Q näher an P.");
-  const ra = regler("Stelle x0 von P", -1, 1, 0.5, a), rh = regler("h", 0, H.length - 1, 1, hi);
+  const k = koordinatensystem(MAX, "Graph von f(x) = x² mit einer Sekante durch P und Q. Wird h kleiner, rückt Q näher an P.");
+  const ra = regler("Stelle x0 von P", -X0, X0, 0.5, a), rh = regler("h", 0, H.length - 1, 1, hi);
   const oa = el("output"), oh = el("output");
   const kasten = el("input", { type: "checkbox" });
   const rechnung = el("p", { class: "labor-ergebnis" }), tabelle = el("div", { class: "tabelle" }), steigung = el("p", { class: "labor-ergebnis" });
   const g = griffe(k, 2, (i, x) => {
     if (i === 0) setzen(Math.round(x * 2) / 2, hi);
     else {
-      // das h aus der Liste, das zur Stelle unter dem Finger passt
-      const d = x - a, liste = H.map((h, j) => [Math.abs(ratWert(h) - d), j]).filter(([, j]) => (ratWert(H[j]) > 0) === (d > 0));
-      setzen(a, liste.sort((u, v) => u[0] - v[0])[0][1]);
+      // das h aus der Liste, das zur Stelle unter dem Finger passt (links von P: das kleinste h)
+      const d = x - a, liste = H.map((h, j) => [Math.abs(ratWert(h) - d), j]);
+      setzen(a, d <= 0 ? 0 : liste.sort((u, v) => u[0] - v[0])[0][1]);
     }
   });
   function setzen(neuA, neuH) {
-    neuA = Math.max(-1, Math.min(1, neuA));
+    neuA = Math.max(-X0, Math.min(X0, neuA));
     if (neuA === a && neuH === hi) return;
     if (neuA !== a) werte = new Map();
     a = neuA; hi = neuH;
@@ -79,6 +82,9 @@ const nowrap = (text) => el("span", { class: "nowrap" }, text);
     werte.set(hi, dq);
     ra.value = a; rh.value = hi;
     oa.textContent = dezimal(A); oh.textContent = dezimal(h);
+    // Passen P und der Punkt bei x₀ + 1 nicht ins normale Bild, liegt der Ausschnitt mittig zwischen ihnen.
+    const unten = Math.min(f(a), f(a + 1)), oben = Math.max(f(a), f(a + 1));
+    k.verschieben(oben > MAX - 0.5 ? (unten + oben) / 2 : 0);
     k.leeren();
     k.kurve(f, "g1");
     const ms = ratWert(dq);
@@ -92,7 +98,7 @@ const nowrap = (text) => el("span", { class: "nowrap" }, text);
     rechnung.replaceChildren(
       nowrap(`P(${dezimal(A)} | ${dezimal(fa)})`), " und ", nowrap(`Q(${dezimal(Q)} | ${dezimal(fq)})`), el("br"),
       bruch(`f(${dezimal(Q)}) − f(${dezimal(A)})`, dezimal(h)), " = ", bruch(`${dezimal(fq)} − ${zk(fa)}`, dezimal(h)), ` = ${dezimal(dq)}`);
-    const reihe = [...werte.keys()].sort((u, v) => u - v);
+    const reihe = [...werte.keys()].sort((u, v) => v - u);
     tabelle.replaceChildren(el("table", { class: "wertetabelle labor-tabelle" },
       el("tr", {}, el("th", { scope: "col" }, "h"), el("th", { scope: "col" }, "Differenzenquotient")),
       ...reihe.map((j) => el("tr", { class: j === hi ? "aktuell" : "" }, el("td", {}, dezimal(H[j])), el("td", {}, dezimal(werte.get(j)))))));
