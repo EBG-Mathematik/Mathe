@@ -94,6 +94,28 @@ const STRUKTUR = {
               text: "Einheiten umrechnen, zu zweit oder allein: Wohin hüpft das Komma?"
             }
           ]
+        },
+        {
+          ordner: "spiele",
+          titel: "Spiele",
+          text: "Alle Spiele auf einen Blick, allein oder zu zweit",
+          kinder: [
+            {
+              verweis: ["klasse-6", "brueche", "bruch-vierer"],
+              titel: "Bruch-Vierer",
+              text: "Alles zu Brüchen: Wer schafft vier in einer Reihe?"
+            },
+            {
+              verweis: ["klasse-6", "dezimalzahlen", "groessen-duell"],
+              titel: "Größen-Duell",
+              text: "Euro, Meter und Kilogramm: Wer antwortet am schnellsten?"
+            },
+            {
+              verweis: ["klasse-6", "dezimalzahlen", "komma-frosch"],
+              titel: "Komma-Frosch",
+              text: "Einheiten umrechnen: Wohin hüpft das Komma?"
+            }
+          ]
         }
       ]
     },

@@ -344,6 +344,10 @@ footer a { display: flex; align-items: center; min-height: 44px; color: var(--le
 .ergaenzung { color: var(--achtung); }
 .kachel.verweis { background: var(--grund); border-style: dashed; }
 .kachel.verweis .kachel-titel { font-size: 1.15rem; }
+/* Auf der Spieleseite sind alle Kacheln Verweise und sehen normal aus */
+.spiele-uebersicht .kachel.verweis:not(:hover, :active) { background: var(--flaeche); }
+.spiele-uebersicht .kachel.verweis { border-style: solid; }
+.spiele-uebersicht .kachel.verweis .kachel-titel { font-size: 1.3rem; }
 .legende { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin-top: -.5rem; font-weight: 700; }
 .legende .g1 { color: var(--akzent); } .legende .g2 { color: var(--achtung); } .legende .g3 { color: var(--gut); }
 .nowrap { white-space: nowrap; }
