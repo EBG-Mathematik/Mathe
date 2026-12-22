@@ -1,0 +1,132 @@
+/* Bruch-Vierer: eigenes Aussehen nur für diese Seite */
+.spielseite {
+  --t0: #0f766e; --t0-feld: #5eead4; --t0-hell: #ccfbf1;
+  --t1: #be185d; --t1-feld: #f9a8d4; --t1-hell: #fce7f3;
+  --tinte: #1e1b4b; --brett: #312e81; --gelb: #fbbf24;
+  background: linear-gradient(180deg, #ddd6fe 0%, #ede9fe 50%, #fef3c7 100%) fixed;
+}
+.t0 { --team: var(--t0); --team-feld: var(--t0-feld); --team-hell: var(--t0-hell); }
+.t1 { --team: var(--t1); --team-feld: var(--t1-feld); --team-hell: var(--t1-hell); }
+.spiel-main { max-width: 76rem; padding-top: .75rem; padding-bottom: 1rem; }
+.bildschirm { animation: einblenden .35s ease-out; }
+@keyframes einblenden { from { opacity: 0; transform: translateY(12px); } }
+#spiel[data-modus="solo"] .nur-duell, #spiel[data-modus="duell"] .nur-solo { display: none !important; }
+
+/* ---------- Start und Ende ---------- */
+#start, #ende { background: #fff; border-radius: 28px; padding: clamp(1.25rem, 4vw, 2.5rem); text-align: center; box-shadow: 0 12px 40px rgb(49 46 129 / .18); }
+.logo { font-size: clamp(2.6rem, 8vw, 4.5rem); font-weight: 900; letter-spacing: -.02em; margin: 0; color: var(--t0); text-shadow: 0 4px 0 var(--t0-hell); }
+.logo span { color: var(--t1); text-shadow: 0 4px 0 var(--t1-hell); }
+.untertitel { font-size: 1.2rem; color: #475569; margin: .5rem auto 1.5rem; max-width: 34rem; }
+
+.wahl { display: flex; flex-wrap: wrap; justify-content: center; background: #ede9fe; border-radius: 999px; padding: 4px; gap: 4px; }
+.wahl button { min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: transparent; font: inherit; font-weight: 700; color: #334155; cursor: pointer; }
+.wahl button[aria-pressed="true"] { background: #fff; color: #4338ca; box-shadow: 0 2px 8px rgb(0 0 0 / .14); }
+.modus { display: inline-flex; border-radius: 24px; padding: 6px; gap: 6px; margin-bottom: 1.5rem; }
+.modus button { display: grid; justify-items: center; gap: .1rem; min-width: 11rem; padding: .7rem 1.2rem; border-radius: 18px; }
+.modus button strong { font-size: 1.25rem; }
+.modus button span:last-child { font-weight: 600; color: #64748b; }
+.modus-bild { font-size: 2rem; line-height: 1.1; }
+
+.teams { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
+.team { display: flex; flex-direction: column; gap: .35rem; font-weight: 700; font-size: .95rem; color: var(--team); }
+.team input { width: 12rem; height: 56px; text-align: center; font: inherit; font-size: 1.35rem; font-weight: 800; border-radius: 16px; border: 3px solid var(--team); color: var(--team); background: #fff; }
+.gegen { font-weight: 900; font-size: 1.3rem; color: #64748b; padding-top: 1.4rem; }
+.einstellungen { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+.einstellung { display: flex; flex-direction: column; gap: .4rem; align-items: center; }
+.einstellung-titel { font-weight: 700; color: #475569; }
+.regeln { text-align: left; max-width: 40rem; margin: 0 auto 1.75rem; background: #f8fafc; border-radius: 18px; padding: 1rem 1.25rem; }
+.regeln h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.regeln ul { margin: 0; padding-left: 1.2rem; }
+.regeln li { margin-bottom: .35rem; }
+
+.los-knopf { font: inherit; font-size: 1.6rem; font-weight: 900; color: #fff; cursor: pointer; padding: .7rem 2.4rem; border: 0; border-radius: 999px; background: #4338ca; box-shadow: 0 6px 0 #1e1b4b; transition: transform .1s, box-shadow .1s; }
+@media (hover: hover) { .los-knopf:hover { transform: translateY(-2px); } }
+.los-knopf:active { transform: translateY(4px); box-shadow: 0 2px 0 #1e1b4b; }
+.zurueck-knopf { font: inherit; font-size: 1.2rem; font-weight: 700; padding: .7rem 1.6rem; border-radius: 999px; cursor: pointer; border: 3px solid #cbd5e1; background: #fff; color: #334155; }
+.pokal { font-size: 5rem; line-height: 1; }
+#sieger { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 900; margin: .5rem 0; color: var(--team, #334155); overflow-wrap: anywhere; }
+#statistik { font-size: 1.15rem; color: #475569; }
+#wiederholen { max-width: 32rem; margin: 0 auto; background: #f8fafc; border-radius: 18px; padding: 1rem 1.25rem; text-align: left; }
+#wiederholen p { margin: 0 0 .25rem; }
+#wiederholen ul { margin: 0; padding-left: 1.2rem; }
+#wiederholen a { display: inline-block; padding-block: .3rem; color: #4338ca; }
+.ende-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+
+/* ---------- Spielfeld: Leiste neben oder über dem Plan ---------- */
+#arena { display: grid; gap: .75rem; touch-action: manipulation; }
+#leiste { background: #fff; border-radius: 22px; padding: .8rem 1rem; border-top: 10px solid var(--team); box-shadow: 0 8px 24px rgb(49 46 129 / .15); min-width: 0; }
+.staende { display: flex; gap: .5rem; }
+.stand-team { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: .4rem; padding: .25rem .6rem; border-radius: 12px; font-weight: 800; color: var(--team); background: var(--team-hell); border: 3px solid transparent; }
+.stand-team.dran { border-color: var(--team); }
+.stand-team .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stand-team .felder { font-size: 1.3rem; }
+#dran { font-size: 1.3rem; font-weight: 900; color: var(--team); margin: .5rem 0; text-align: center; overflow-wrap: anywhere; }
+#karten { display: flex; justify-content: center; gap: .75rem; }
+.zahlkarte { flex: 0 1 10rem; min-height: 6.6rem; display: grid; place-items: center; text-align: center; padding: .5rem; border-radius: 16px; background: #fffbeb; border: 3px solid var(--gelb); box-shadow: 0 4px 0 #d97706; font-size: 1.8rem; font-weight: 800; color: var(--tinte); animation: ploppen .35s cubic-bezier(.3, 1.6, .5, 1); }
+.zahlkarte .bruch, .zahlkarte .gemischt { font-weight: 800; }
+.zahlkarte.getroffen { background: #dcfce7; border-color: #16a34a; box-shadow: 0 4px 0 #15803d; }
+.vergleich-karte { display: grid; justify-items: center; gap: .2rem; font-size: 1.45rem; white-space: nowrap; }
+.vergleich-karte small { font-size: 1.05rem; }
+@keyframes ploppen { from { transform: scale(.6); opacity: 0; } }
+.spiel-meldung { margin-top: .75rem; }
+.spiel-meldung:empty { display: none; }
+.spiel-meldung { padding: .5rem .8rem; border-radius: 12px; border-left: 5px solid; font-size: 1rem; }
+.spiel-meldung p { margin: 0; line-height: 1.5; }
+.spiel-meldung p + p { margin-top: .3rem; }
+.spiel-meldung.gut { background: var(--gut-hell); color: var(--gut); }
+.spiel-meldung.schlecht { background: var(--achtung-hell); color: #7c3a08; }
+.spiel-meldung.hilfe { background: #e0e7ff; color: #312e81; }
+.leiste-knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.klein-knopf { min-height: 46px; padding: 0 1.1rem; font: inherit; font-weight: 700; border-radius: 999px; cursor: pointer; color: #334155; background: #fff; border: 2px solid #94a3b8; }
+.klein-knopf.haupt { background: #4338ca; border-color: #4338ca; color: #fff; }
+.klein-knopf:disabled { opacity: .5; cursor: default; }
+#abbruch { margin-left: auto; }
+
+#plan-rahmen { min-width: 0; display: grid; justify-items: center; align-content: start; }
+#plan {
+  --z: calc(var(--seite) / var(--anzahl));
+  width: var(--seite); height: var(--seite); padding: calc(var(--z) * .06); gap: calc(var(--z) * .06);
+  display: grid; grid-template: repeat(var(--anzahl), minmax(0, 1fr)) / repeat(var(--anzahl), minmax(0, 1fr));
+  background: var(--brett); border-radius: calc(var(--z) * .16);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.zelle {
+  position: relative; min-width: 0; min-height: 0; padding: 0; display: grid; place-items: center; overflow: hidden;
+  font: inherit; font-size: calc(var(--z) * .25); font-weight: 700; color: var(--tinte); background: #fff;
+  border: 0; border-radius: calc(var(--z) * .12); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .zelle:not([aria-disabled]):hover { background: #eef2ff; } }
+.zelle:focus-visible { outline: 4px solid var(--gelb); outline-offset: 1px; }
+.zelle[aria-disabled] { cursor: default; background: var(--team-feld); box-shadow: inset 0 0 0 calc(var(--z) * .045) var(--team); }
+.zelle.neu { animation: ploppen .4s cubic-bezier(.3, 1.6, .5, 1); }
+.zelle.sieg { box-shadow: inset 0 0 0 calc(var(--z) * .07) var(--gelb); animation: siegen .6s ease-in-out infinite alternate; }
+@keyframes siegen { to { transform: scale(.92); } }
+.zelle.passend { box-shadow: none; outline: calc(var(--z) * .04) dashed #16a34a; outline-offset: calc(var(--z) * -.07); }
+.zelle.daneben { background: #fecaca; animation: wackeln .4s; }
+@keyframes wackeln { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.zelle-inhalt { width: 82%; height: 76%; display: grid; place-items: center; }
+.zelle .bruch > span:first-child { border-bottom-width: max(2px, calc(var(--z) * .02)); }
+.marke { position: absolute; right: 7%; bottom: 5%; font-size: calc(var(--z) * .15); line-height: 1; color: var(--team); }
+.bild { width: 100%; height: 100%; min-height: 0; display: block; }
+.bild .teil { fill: #fff; stroke: var(--tinte); stroke-width: 3.5; stroke-linejoin: round; }
+.bild .teil.an { fill: #f59e0b; }
+.bild .achse { fill: none; stroke: var(--tinte); stroke-width: 3.5; }
+.bild .achse.dick { stroke-width: 6; }
+.bild .zeiger { fill: #dc2626; }
+.bild text { font: 800 30px system-ui, sans-serif; text-anchor: middle; fill: var(--tinte); }
+
+/* Querformat: Plan rechts, füllt die Höhe */
+@media (min-width: 52rem) and (orientation: landscape) {
+  #arena { grid-template-columns: minmax(18rem, 1fr) minmax(0, 1.5fr); height: calc(100vh - var(--arena-oben, 0px) - 1rem); height: calc(100dvh - var(--arena-oben, 0px) - 1rem); min-height: 22rem; grid-template-rows: minmax(0, 1fr); }
+  #leiste { overflow-y: auto; }
+}
+/* Hochformat und Handy: Plan zuerst, damit er beim Zug nicht springt */
+@media (max-width: 51.99rem), (orientation: portrait) {
+  .spiel-main { padding-inline: .6rem; }
+  #plan-rahmen { order: -1; }
+  .zahlkarte { min-height: 5rem; }
+}
+@media (max-width: 30rem) { .modus button { min-width: 0; } #leiste { padding: .5rem .7rem; } }
+
+#konfetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+@media (prefers-reduced-motion: reduce) { .bildschirm, .zahlkarte, .zelle { animation: none !important; } }

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Bruch-Vierer – Klasse 6</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="spiel.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="spiel.js" defer></script>
+</head>
+<body data-pfad="klasse-6/brueche/bruch-vierer" class="spielseite">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main class="spiel-main">
+    <div id="spiel" data-modus="duell">
+
+      <!-- Startbildschirm -->
+      <section id="start" class="bildschirm">
+        <h1 class="logo">Bruch-<span>Vierer</span></h1>
+        <p class="untertitel">Finde die passenden Felder und bring vier in eine Reihe!</p>
+
+        <div class="modus wahl" role="group" aria-label="Spielmodus" data-wahl="modus">
+          <button type="button" data-wert="duell" aria-pressed="true"><span class="modus-bild" aria-hidden="true">🧑‍🤝‍🧑</span><strong>Zu zweit</strong><span>Abwechselnd</span></button>
+          <button type="button" data-wert="solo" aria-pressed="false"><span class="modus-bild" aria-hidden="true">🤖</span><strong>Allein</strong><span>Gegen den Computer</span></button>
+        </div>
+
+        <div class="teams">
+          <label class="team t0">
+            <span id="name0-titel">Team 1</span>
+            <input id="name0" value="Türkis" maxlength="14" autocomplete="off">
+          </label>
+          <span class="gegen nur-duell" aria-hidden="true">gegen</span>
+          <label class="team t1 nur-duell">
+            <span>Team 2</span>
+            <input id="name1" value="Pink" maxlength="14" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="einstellungen">
+          <div class="einstellung">
+            <span class="einstellung-titel" id="titel-stufe">Aufgaben</span>
+            <div class="wahl" role="group" aria-labelledby="titel-stufe" data-wahl="stufe">
+              <button type="button" data-wert="1" aria-pressed="true">Leicht</button>
+              <button type="button" data-wert="2" aria-pressed="false">Mittel</button>
+              <button type="button" data-wert="3" aria-pressed="false">Schwer</button>
+            </div>
+          </div>
+          <div class="einstellung">
+            <span class="einstellung-titel" id="titel-groesse">Spielplan</span>
+            <div class="wahl" role="group" aria-labelledby="titel-groesse" data-wahl="groesse">
+              <button type="button" data-wert="5" aria-pressed="true">5 × 5</button>
+              <button type="button" data-wert="6" aria-pressed="false">6 × 6</button>
+            </div>
+          </div>
+          <div class="einstellung nur-solo">
+            <span class="einstellung-titel" id="titel-gegner">Computer</span>
+            <div class="wahl" role="group" aria-labelledby="titel-gegner" data-wahl="gegner">
+              <button type="button" data-wert="1" aria-pressed="true">Schwach</button>
+              <button type="button" data-wert="2" aria-pressed="false">Mittel</button>
+              <button type="button" data-wert="3" aria-pressed="false">Stark</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="regeln">
+          <h2>So geht's</h2>
+          <ul>
+            <li>Wer dran ist, bekommt <strong>zwei Karten</strong>. Tippe auf ein freies Feld, das zu <strong>einer</strong> der Karten passt.</li>
+            <li>Auf den Feldern stehen Bilder, Brüche, Prozente, gemischte Zahlen und Zahlenstrahlen. Zur Karte 75 % passt zum Beispiel das Feld 6/8.</li>
+            <li><strong>Richtig:</strong> Das Feld gehört dir. <strong>Falsch:</strong> Das Feld bleibt frei und dein Zug ist vorbei.</li>
+            <li>Wer zuerst <strong>vier Felder in einer Reihe</strong> hat, gewinnt: waagerecht, senkrecht oder schräg.</li>
+            <li>Oft passen mehrere Felder. Überlege, welches dir am meisten hilft oder den Gegner stoppt. Es gibt <strong>keinen Zeitdruck</strong>.</li>
+            <li>Jeder hat drei <strong>Tipps</strong>. Ein Tipp zeigt die Zahlen auf den Karten in anderen Schreibweisen.</li>
+          </ul>
+        </div>
+
+        <button type="button" id="los" class="los-knopf">Los geht's!</button>
+      </section>
+
+      <!-- Spielfeld -->
+      <section id="arena" class="bildschirm" hidden>
+        <div id="leiste">
+          <div class="staende">
+            <div class="stand-team t0" id="stand0"><span class="zeichen" aria-hidden="true">●</span><span class="name"></span><span class="felder">0</span></div>
+            <div class="stand-team t1" id="stand1"><span class="zeichen" aria-hidden="true">◆</span><span class="name"></span><span class="felder">0</span></div>
+          </div>
+          <p id="dran" aria-live="polite"></p>
+          <div id="karten"></div>
+          <div id="meldung" class="spiel-meldung" aria-live="polite"></div>
+          <div class="leiste-knoepfe">
+            <button type="button" id="weiter" class="klein-knopf haupt" hidden>Weiter</button>
+            <button type="button" id="tipp" class="klein-knopf"></button>
+            <button type="button" id="abbruch" class="klein-knopf">Zum Start</button>
+          </div>
+        </div>
+        <div id="plan-rahmen"><div id="plan" role="group" aria-label="Spielplan"></div></div>
+      </section>
+
+      <!-- Ende -->
+      <section id="ende" class="bildschirm" hidden>
+        <div class="pokal" id="pokal" aria-hidden="true">🏆</div>
+        <h2 id="sieger"></h2>
+        <p id="statistik"></p>
+        <div id="wiederholen" hidden></div>
+        <div class="ende-knoepfe">
+          <button type="button" id="revanche" class="los-knopf">Revanche!</button>
+          <button type="button" id="zumstart" class="zurueck-knopf">Zum Start</button>
+        </div>
+      </section>
+    </div>
+    <canvas id="konfetti" aria-hidden="true"></canvas>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit das Spiel funktioniert.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

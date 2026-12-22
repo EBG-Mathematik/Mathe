@@ -50,6 +50,11 @@ const STRUKTUR = {
               ordner: "zahlenstrahl",
               titel: "Brüche auf dem Zahlenstrahl",
               text: "Erklärung, Beispiele und Übungen"
+            },
+            {
+              ordner: "bruch-vierer",
+              titel: "Spiel: Bruch-Vierer",
+              text: "Alles zu Brüchen, zu zweit oder allein: Wer schafft vier in einer Reihe?"
             }
           ]
         },
