@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Komma-Frosch – Klasse 6</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="spiel.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="spiel.js" defer></script>
+</head>
+<body data-pfad="klasse-6/dezimalzahlen/komma-frosch" class="spielseite">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main class="spiel-main">
+    <div id="spiel" data-modus="duell">
+
+      <!-- Startbildschirm -->
+      <section id="start" class="bildschirm">
+        <h1 class="logo">Komma-<span>Frosch</span></h1>
+        <p class="untertitel">Lass das Komma an die richtige Stelle hüpfen und bring deinen Frosch über den Teich!</p>
+
+        <div class="modus wahl" role="group" aria-label="Spielmodus" data-wahl="modus">
+          <button type="button" data-wert="duell" aria-pressed="true"><strong>Zu zweit</strong><span>Wettrennen</span></button>
+          <button type="button" data-wert="solo" aria-pressed="false"><strong>Allein</strong><span>Flucht vor dem Storch</span></button>
+        </div>
+
+        <div class="teams">
+          <label class="team t0">
+            <span id="name0-titel">Frosch 1</span>
+            <input id="name0" value="Quaki" maxlength="14" autocomplete="off">
+          </label>
+          <span class="gegen nur-duell" aria-hidden="true">gegen</span>
+          <label class="team t1 nur-duell">
+            <span>Frosch 2</span>
+            <input id="name1" value="Hüpfer" maxlength="14" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="einstellungen">
+          <div class="einstellung">
+            <span class="einstellung-titel" id="titel-art">Größen</span>
+            <div class="wahl" role="group" aria-labelledby="titel-art" data-wahl="art">
+              <button type="button" data-wert="alle" aria-pressed="true">Gemischt</button>
+              <button type="button" data-wert="laenge" aria-pressed="false">Längen</button>
+              <button type="button" data-wert="masse" aria-pressed="false">Gewichte</button>
+              <button type="button" data-wert="geld" aria-pressed="false">Geld</button>
+            </div>
+          </div>
+          <div class="einstellung">
+            <span class="einstellung-titel" id="titel-weg">Teich</span>
+            <div class="wahl" role="group" aria-labelledby="titel-weg" data-wahl="weg">
+              <button type="button" data-wert="10" aria-pressed="false">Klein</button>
+              <button type="button" data-wert="16" aria-pressed="true">Mittel</button>
+              <button type="button" data-wert="24" aria-pressed="false">Groß</button>
+            </div>
+          </div>
+          <div class="einstellung nur-solo">
+            <span class="einstellung-titel" id="titel-storch">Storch</span>
+            <div class="wahl" role="group" aria-labelledby="titel-storch" data-wahl="storch">
+              <button type="button" data-wert="1" aria-pressed="true">Müde</button>
+              <button type="button" data-wert="2" aria-pressed="false">Wach</button>
+              <button type="button" data-wert="3" aria-pressed="false">Hungrig</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="regeln">
+          <h2>So geht's</h2>
+          <ul>
+            <li>Such dir eine von <strong>drei Aufgaben</strong> aus. Schwere Aufgaben bringen deinen Frosch weiter: 1, 2 oder 3 Seerosen.</li>
+            <li>Der Frosch sitzt auf dem <strong>Komma</strong>. Lass ihn nach links oder rechts hüpfen, bis die Zahl zur neuen Einheit passt. Fehlende Nullen kommen von selbst dazu.</li>
+            <li>Hat die Zahl kein Komma, sitzt der Frosch <strong>ganz hinten</strong>: 35 ist dasselbe wie 35,0.</li>
+            <li><strong>Richtig:</strong> Dein Frosch springt vor. <strong>Falsch:</strong> Er bleibt sitzen und du siehst, wie es geht.</li>
+            <li>Die <strong>Einheitentreppe</strong> hilft dir. Sie kostet eine Seerose, aber eine bekommst du immer.</li>
+            <li class="nur-duell">Ihr seid abwechselnd und gleich oft dran. Wer zuerst am Ufer ist, gewinnt. Es gibt keinen Zeitdruck.</li>
+            <li class="nur-solo">Nach jedem Zug kommt der Storch näher. Erreiche das Ufer, bevor er dich einholt! Zeitdruck gibt es keinen.</li>
+          </ul>
+        </div>
+
+        <button type="button" id="los" class="los-knopf">Los geht's!</button>
+        <p class="hinweis">Zum Nachlesen: <a href="../groessen/index.html">Dezimalschreibweise bei Größen</a></p>
+      </section>
+
+      <!-- Spielfeld -->
+      <section id="arena" class="bildschirm" hidden>
+        <div id="teich" role="img"></div>
+        <div id="tafel">
+          <div class="tafel-kopf">
+            <p id="dran" aria-live="polite"></p>
+            <button type="button" id="abbruch" class="klein-knopf">Zum Start</button>
+          </div>
+          <div id="auswahl"></div>
+          <div id="aufgabe" hidden>
+            <p id="frage"></p>
+            <div id="ziffern"></div>
+            <div id="steuerung">
+              <button type="button" id="links" class="huepf-knopf" aria-label="Komma eine Stelle nach links">←</button>
+              <span id="spruenge" aria-live="polite"></span>
+              <button type="button" id="rechts" class="huepf-knopf" aria-label="Komma eine Stelle nach rechts">→</button>
+            </div>
+            <div id="treppe" hidden></div>
+            <div id="meldung" class="spiel-meldung" aria-live="polite"></div>
+            <div class="tafel-knoepfe">
+              <button type="button" id="hilfe" class="klein-knopf">Einheitentreppe</button>
+              <button type="button" id="fertig" class="klein-knopf haupt">Fertig</button>
+              <button type="button" id="weiter" class="klein-knopf haupt" hidden>Weiter</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ende -->
+      <section id="ende" class="bildschirm" hidden>
+        <div class="pokal" id="pokal" aria-hidden="true">🏆</div>
+        <h2 id="sieger"></h2>
+        <p id="statistik"></p>
+        <div id="wiederholen" hidden></div>
+        <div class="ende-knoepfe">
+          <button type="button" id="revanche" class="los-knopf">Revanche!</button>
+          <button type="button" id="zumstart" class="zurueck-knopf">Zum Start</button>
+        </div>
+      </section>
+    </div>
+    <canvas id="konfetti" aria-hidden="true"></canvas>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit das Spiel funktioniert.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

@@ -87,6 +87,11 @@ const STRUKTUR = {
               ordner: "groessen",
               titel: "Dezimalschreibweise bei Größen",
               text: "Erklärung, Beispiele und Übungen"
+            },
+            {
+              ordner: "komma-frosch",
+              titel: "Spiel: Komma-Frosch",
+              text: "Einheiten umrechnen, zu zweit oder allein: Wohin hüpft das Komma?"
             }
           ]
         }

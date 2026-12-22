@@ -1,0 +1,162 @@
+/* Komma-Frosch: eigenes Aussehen nur für diese Seite */
+.spielseite {
+  --t0: #15803d; --t0-hell: #dcfce7; --t1: #7c3aed; --t1-hell: #ede9fe; --tinte: #0f2f24;
+  background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #dcfce7 100%) fixed;
+}
+.t0 { --team: var(--t0); --team-hell: var(--t0-hell); }
+.t1 { --team: var(--t1); --team-hell: var(--t1-hell); }
+.spiel-main { max-width: 76rem; padding-top: .75rem; padding-bottom: 1rem; }
+.bildschirm { animation: einblenden .35s ease-out; }
+@keyframes einblenden { from { opacity: 0; transform: translateY(12px); } }
+#spiel[data-modus="solo"] .nur-duell, #spiel[data-modus="duell"] .nur-solo { display: none !important; }
+
+/* ---------- Start und Ende ---------- */
+#start, #ende { background: #fff; border-radius: 28px; padding: clamp(1.25rem, 4vw, 2.5rem); text-align: center; box-shadow: 0 12px 40px rgb(6 78 59 / .18); }
+.logo { font-size: clamp(2.6rem, 8vw, 4.5rem); font-weight: 900; letter-spacing: -.02em; margin: 0; color: var(--t0); text-shadow: 0 4px 0 var(--t0-hell); }
+.logo span { color: var(--t1); text-shadow: 0 4px 0 var(--t1-hell); }
+.untertitel { font-size: 1.2rem; color: #475569; margin: .5rem auto 1.5rem; max-width: 34rem; }
+
+.wahl { display: flex; flex-wrap: wrap; justify-content: center; background: #dcfce7; border-radius: 999px; padding: 4px; gap: 4px; }
+.wahl button { min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: transparent; font: inherit; font-weight: 700; color: #334155; cursor: pointer; }
+.wahl button[aria-pressed="true"] { background: #fff; color: #166534; box-shadow: 0 2px 8px rgb(0 0 0 / .14); }
+.modus { display: inline-flex; border-radius: 24px; padding: 6px; gap: 6px; margin-bottom: 1.5rem; }
+.modus button { display: grid; justify-items: center; gap: .1rem; min-width: 11rem; padding: .7rem 1.2rem; border-radius: 18px; }
+.modus button strong { font-size: 1.25rem; }
+.modus button span:last-child { font-weight: 600; color: #64748b; }
+.modus-bild { font-size: 2rem; line-height: 1.1; }
+
+.teams { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
+.team { display: flex; flex-direction: column; gap: .35rem; font-weight: 700; font-size: .95rem; color: var(--team); }
+.team input { width: 12rem; height: 56px; text-align: center; font: inherit; font-size: 1.35rem; font-weight: 800; border-radius: 16px; border: 3px solid var(--team); color: var(--team); background: #fff; }
+.gegen { font-weight: 900; font-size: 1.3rem; color: #64748b; padding-top: 1.4rem; }
+.einstellungen { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+.einstellung { display: flex; flex-direction: column; gap: .4rem; align-items: center; }
+.einstellung-titel { font-weight: 700; color: #475569; }
+.regeln { text-align: left; max-width: 40rem; margin: 0 auto 1.75rem; background: #f8fafc; border-radius: 18px; padding: 1rem 1.25rem; }
+.regeln h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.regeln ul { margin: 0; padding-left: 1.2rem; }
+.regeln li { margin-bottom: .35rem; }
+
+.los-knopf { font: inherit; font-size: 1.6rem; font-weight: 900; color: #fff; cursor: pointer; padding: .7rem 2.4rem; border: 0; border-radius: 999px; background: #166534; box-shadow: 0 6px 0 #052e16; transition: transform .1s, box-shadow .1s; }
+@media (hover: hover) { .los-knopf:hover { transform: translateY(-2px); } }
+.los-knopf:active { transform: translateY(4px); box-shadow: 0 2px 0 #052e16; }
+.zurueck-knopf { font: inherit; font-size: 1.2rem; font-weight: 700; padding: .7rem 1.6rem; border-radius: 999px; cursor: pointer; border: 3px solid #cbd5e1; background: #fff; color: #334155; }
+.pokal { font-size: 5rem; line-height: 1; }
+#sieger { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 900; margin: .5rem 0; color: var(--team, #334155); overflow-wrap: anywhere; }
+#statistik { font-size: 1.15rem; color: #475569; }
+#wiederholen { max-width: 32rem; margin: 0 auto; background: #f8fafc; border-radius: 18px; padding: 1rem 1.25rem; text-align: left; }
+#wiederholen p { margin: 0 0 .25rem; }
+#wiederholen ul { margin: 0; padding-left: 1.2rem; }
+#wiederholen a { display: inline-block; padding-block: .3rem; color: #166534; }
+.ende-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+.hinweis { margin: 1.25rem 0 0; color: #475569; }
+#wiederholen p + ul { margin-bottom: .5rem; }
+
+/* ---------- Teich ---------- */
+#arena { display: grid; gap: .75rem; max-width: 62rem; margin-inline: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+#teich svg { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 8px 24px rgb(6 78 59 / .18); }
+.wasser { fill: #38bdf8; }
+.ufer { fill: #86c232; }
+.ufer.nass { fill: #7dd3fc; }
+.seerose { fill: #15803d; stroke: #bbf7d0; stroke-width: 2; }
+.fahne { fill: #dc2626; stroke: #7f1d1d; stroke-width: 4; stroke-linejoin: round; }
+.tier { transition: transform .8s ease-in-out; }
+.frosch .haut { fill: #22c55e; stroke: #14532d; stroke-width: 1.5; }
+.frosch.t1 .haut { fill: #a78bfa; stroke: #4c1d95; }
+.frosch .bauch { fill: #dcfce7; }
+.frosch.t1 .bauch { fill: #f5f3ff; }
+.frosch .mund { fill: none; stroke: #0f172a; stroke-width: 2; stroke-linecap: round; }
+.weiss { fill: #fff; }
+.weiss.rand { stroke: #334155; stroke-width: 2; }
+.dunkel { fill: #0f172a; }
+.storch .beine { fill: none; stroke: #dc2626; stroke-width: 3; }
+.storch .schnabel { fill: #ef4444; stroke: #991b1b; stroke-width: 1.5; }
+.storch .hals { fill: none; stroke: #334155; stroke-width: 11; }
+.storch .hals.innen { stroke: #fff; stroke-width: 7; }
+.frosch.springt { animation: bogen .8s ease-in-out; }
+@keyframes bogen { 50% { transform: translateY(-34px); } }
+.tier.dran .frosch:not(.springt) { animation: wippen 1.2s ease-in-out infinite; }
+@keyframes wippen { 50% { transform: translateY(-6px); } }
+
+/* ---------- Tafel ---------- */
+#tafel { background: #fff; border-radius: 22px; padding: .7rem 1.1rem 1rem; border-top: 10px solid var(--team); box-shadow: 0 8px 24px rgb(6 78 59 / .15); min-width: 0; }
+.tafel-kopf { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+#dran { margin: 0; font-size: 1.25rem; font-weight: 900; color: var(--team); min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
+#auswahl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin-top: .8rem; }
+.aufgaben-karte {
+  display: flex; flex-direction: column; justify-content: space-between; gap: .8rem; min-height: 10rem; padding: 1rem .75rem .75rem; cursor: pointer;
+  font: inherit; color: var(--tinte); background: var(--team-hell); border: 3px solid var(--team); border-radius: 18px; -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .aufgaben-karte:hover { transform: translateY(-3px); } }
+.aufgaben-karte:active { transform: scale(.98); }
+.karten-frage { display: grid; font-size: 1.6rem; font-weight: 800; line-height: 1.35; margin-block: auto; white-space: nowrap; }
+.lohn { background: #fff; border-radius: 999px; padding: .2rem .6rem; font-weight: 700; color: var(--team); }
+@media (max-width: 40rem) {
+  #auswahl { grid-template-columns: 1fr; }
+  .aufgaben-karte { min-height: 0; flex-direction: row; align-items: center; padding: .8rem; flex-wrap: wrap; }
+  .karten-frage { display: flex; gap: .4rem; font-size: 1.25rem; }
+}
+
+#frage { text-align: center; font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 800; margin: .4rem 0 0; color: var(--tinte); }
+/* Die Breite einer Ziffer richtet sich nach der Anzahl der Plätze */
+#ziffern { --b: min(4rem, calc((100vw - 4.5rem) / (var(--plaetze) + .5))); display: flex; justify-content: center; align-items: flex-end; height: calc(var(--b) * 2.1); }
+.ziffer {
+  flex: none; width: calc(var(--b) * .9); height: calc(var(--b) * 1.2); margin-inline: calc(var(--b) * .05); display: grid; place-items: center;
+  font-size: calc(var(--b) * .85); font-weight: 800; line-height: 1; color: var(--tinte); background: #f0f9ff; border: 2px solid #7dd3fc; border-radius: calc(var(--b) * .16);
+}
+.ziffer.leer { background: transparent; border: 2px dashed #cbd5e1; }
+.ziffer.neu:not(.leer) { background: #fef9c3; border-color: #eab308; }
+.ziffer.blass { color: #94a3b8; }
+/* Das Komma nimmt keinen Platz weg, damit die Ziffern beim Hüpfen stehen bleiben */
+.komma-ort { flex: none; width: 0; height: calc(var(--b) * 2.1); position: relative; z-index: 1; }
+.komma-frosch { position: absolute; left: calc(var(--b) * -.5); top: calc(var(--b) * .05); width: var(--b); }
+.komma-frosch svg { display: block; width: 100%; overflow: visible; }
+.komma { position: absolute; left: calc(var(--b) * -.2); width: calc(var(--b) * .4); bottom: calc(var(--b) * -.02); text-align: center; font-size: calc(var(--b) * 1.3); font-weight: 900; line-height: .8; color: #dc2626; -webkit-text-stroke: calc(var(--b) * .1) #fff; paint-order: stroke fill; }
+.am-ende .komma { opacity: .35; }
+.von-links { animation: huepf-rechts .35s ease-out; }
+.von-rechts { animation: huepf-links .35s ease-out; }
+@keyframes huepf-rechts { from { transform: translateX(calc(var(--b) * -1)); } 50% { transform: translate(calc(var(--b) * -.5), -45%); } }
+@keyframes huepf-links { from { transform: translateX(var(--b)); } 50% { transform: translate(calc(var(--b) * .5), -45%); } }
+
+#steuerung { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.1rem; }
+.huepf-knopf { width: 6rem; height: 3.4rem; font: 900 2rem/1 system-ui, sans-serif; color: #fff; background: var(--team); border: 0; border-radius: 16px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.huepf-knopf:active:not(:disabled) { transform: scale(.95); }
+.huepf-knopf:disabled { opacity: .35; cursor: default; }
+#spruenge { flex: 0 1 13rem; text-align: center; font-weight: 700; color: #334155; }
+#treppe { margin-top: .8rem; padding: .5rem .8rem; border-radius: 14px; background: #fffbeb; border: 2px solid #fcd34d; text-align: center; }
+#treppe p { margin: .3rem 0 0; font-size: .95rem; }
+.stufen-reihe { display: flex; justify-content: center; align-items: center; gap: clamp(.1rem, 1vw, .6rem); }
+.stufe { min-width: 2.6rem; padding: .25rem .3rem; border-radius: 10px; font-weight: 800; background: #fff; border: 2px solid #fcd34d; }
+.stufe.von, .stufe.nach { background: var(--team); border-color: var(--team); color: #fff; }
+.abstand-stufe { display: grid; line-height: 1.1; color: #57534e; }
+.abstand-stufe small { white-space: nowrap; font-size: .8rem; }
+@media (max-width: 40rem) { #treppe { padding-inline: .2rem; } .stufe { flex: none; min-width: 0; font-size: .85rem; padding-inline: .25rem; } .abstand-stufe small { font-size: .55rem; } }
+.spiel-meldung { margin-top: 1.1rem; padding: .5rem .9rem; border-radius: 12px; border-left: 5px solid; }
+.spiel-meldung:empty { display: none; }
+.spiel-meldung p { margin: 0; }
+.spiel-meldung.gut { background: var(--gut-hell); color: var(--gut); }
+.spiel-meldung.schlecht { background: var(--achtung-hell); color: #7c3a08; }
+.tafel-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: .8rem; }
+.klein-knopf { flex: none; min-height: 46px; padding: 0 1.2rem; font: inherit; font-weight: 700; border-radius: 999px; cursor: pointer; color: #334155; background: #fff; border: 2px solid #94a3b8; }
+.klein-knopf.haupt { background: #166534; border-color: #166534; color: #fff; min-width: 9rem; }
+.klein-knopf:disabled { opacity: .45; cursor: default; }
+@media (max-width: 40rem) { .spiel-main { padding-inline: .6rem; } .modus button { min-width: 0; } #tafel { padding-inline: .7rem; } .huepf-knopf { width: 4.5rem; } }
+
+/* Niedrige Bildschirme (Laptop): alles etwas kompakter, damit man nicht scrollen muss */
+@media (max-height: 740px) and (min-width: 40.01rem) {
+  #arena { gap: .5rem; }
+  #teich { width: 100%; max-width: 100vh; margin-inline: auto; }
+  #tafel { padding-block: .3rem .6rem; border-top-width: 7px; }
+  #frage { font-size: 1.4rem; margin: 0; line-height: 1.3; }
+  #ziffern { --b: 2.7rem; }
+  #steuerung, #treppe, .spiel-meldung, .tafel-knoepfe { margin-top: .55rem; }
+  #steuerung { margin-top: .8rem; }
+  .huepf-knopf { height: 2.7rem; }
+  #treppe { padding-block: .25rem; }
+  #treppe p, .spiel-meldung { font-size: .9rem; margin-top: .1rem; }
+  .spiel-meldung { margin-top: .8rem; }
+  .spiel-main { padding-top: .4rem; padding-bottom: .5rem; }
+}
+
+#konfetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+@media (prefers-reduced-motion: reduce) { .bildschirm, .frosch, .komma-frosch { animation: none !important; } .tier { transition: none; } }
